@@ -410,8 +410,10 @@ def test_host_skill_dir_check_not_silently_passed_when_broken(tmp_path, monkeypa
 def test_npm_verify_fails_loudly_on_broken_package(tmp_path):
     """M4′ 的 npm 侧:随包 skills 枚举为 0(找不到资产)时 verify 必须报错退出。
 
-    把 cli.js 复制到一个既无 assets/ 也非仓库子树的目录 → findAssets() 抛错 →
-    bundledSkillCount()=0;对一个完好安装的项目跑 verify,不得因"非空即过"放行。
+    把 bin/cli.js 与其依赖的 lib/ 复制到一个既无 assets/ 也非仓库子树的目录 →
+    findAssets() 抛错 → bundledSkillCount()=0;对一个完好安装的项目跑 verify,
+    不得因"非空即过"放行。(lib/ 必须一起复制,否则 Node 在 import 阶段就报
+    ERR_MODULE_NOT_FOUND,测不到 M4′ 想守的"缺资产"路径。)
     """
     import shutil as _sh
     import subprocess
@@ -423,6 +425,7 @@ def test_npm_verify_fails_loudly_on_broken_package(tmp_path):
     pkg = tmp_path / "broken"
     (pkg / "bin").mkdir(parents=True)
     _sh.copy(REPO_ROOT / "npm" / "bin" / "cli.js", pkg / "bin" / "cli.js")
+    _sh.copytree(REPO_ROOT / "npm" / "lib", pkg / "lib")
     (pkg / "package.json").write_text('{"name":"x","version":"0"}', encoding="utf-8")
 
     r = subprocess.run(
@@ -1040,23 +1043,27 @@ def test_upgrade_only_repairs_installed_hosts(tmp_path):
 
 
 @pytest.mark.skipif(_node() is None, reason="node not available")
-def test_py_upgrade_of_npm_installed_project_stays_in_bundle(tmp_path):
-    """F6:npm 装的项目只有 bundle(v2 布局)无 v3 戳,py upgrade 曾退化为
-    ALL_HOSTS 全量安装,凭空落下 8 家宿主产物。修复:检出 v2 布局 → 收敛 claude,zcode。"""
+def test_py_upgrade_of_npm_installed_project_respects_stamp(tmp_path):
+    """F6(0.6.0 重写):npm CLI 已模块化为多宿主并写 v3 安装戳。py upgrade 必须以
+    npm 落下的戳为准,不得退化为 ALL_HOSTS 全量安装。这里用单宿主 cursor 安装——
+    一旦扩围就会凭空落下其余 7 家宿主产物。"""
     import subprocess
 
     p = tmp_path / "npmproj"
     p.mkdir()
     r = subprocess.run(
-        [_node(), str(REPO_ROOT / "npm" / "bin" / "cli.js"), "install", "--target", str(p)],
+        [_node(), str(REPO_ROOT / "npm" / "bin" / "cli.js"), "install",
+         "--target", str(p), "--host", "cursor"],
         capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
     assert r.returncode == 0, r.stdout + r.stderr
-    assert (p / ".drogon-plugin").is_dir(), "前提:npm 已落 bundle"
+    stamp_p = p / ".drogon-plugin-install.json"
+    assert json.loads(stamp_p.read_text(encoding="utf-8"))["hosts"] == ["cursor"]
 
     assert _run_cli("upgrade", "--target", str(p)) == 0
-    assert (p / ".drogon-plugin" / ".claude-plugin" / "plugin.json").is_file()
-    for stray in (".cursor", ".agents", ".qoder", ".codebuddy", ".trae",
+    assert (p / ".cursor" / "skills" / "drogon-create-controller").is_dir()
+    assert json.loads(stamp_p.read_text(encoding="utf-8"))["hosts"] == ["cursor"]
+    for stray in (".drogon-plugin", ".agents", ".qoder", ".codebuddy", ".trae",
                   "AGENTS.md", "GEMINI.md", "CODEBUDDY.md"):
         assert not (p / stray).exists(), f"F6 复发:upgrade 越界落下 {stray}"
 

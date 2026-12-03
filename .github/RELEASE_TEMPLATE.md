@@ -2,15 +2,14 @@
 
 ## What's new
 
-本版本收口第四轮正确性评审（批次①–④），完整清单见仓库 `CHANGELOG.md` 的对应小节。
+本版本把插件从 Claude Code / ZCode / Codex 扩展到主流 coding agent 宿主，并把两个 CLI 收敛到同一套模块化架构。完整清单见仓库 `CHANGELOG.md` 的对应小节。
 
-- **钩子扫描去 ReDoS**：`posttooluse` 的两条内容类正则此前对病态 C++ 文件呈 O(n²)（实测 280KB 文件 42s、100KB 连排花括号 62s，每次 Edit 都会被卡住），现已上界化并配 1s 预算守卫。
-- **安装/升级事务化**：改名备份成功才销毁旧状态，回滚失败不再毁在用 bundle、备份或用户技能内容；崩溃留下的 `*.old-<pid>` 由下次 install 主动回收，`verify` 只提示不删。
-- **npm ↔ PyPI 互操作收敛**：`uninstall` 判定前置（混合宿主不动 bundle）、`upgrade` 认 v2 bundle 布局不再凭空落 8 家产物、非 UTF-8 用户文件按"读不动=不碰"处理。
-- **verify 逐技能对账**：按安装戳逐项核对宿主产物，缺 `SKILL.md` 的空壳技能目录与共享 `AGENTS.md` 造成的假阳性不再整体放行；POSIX 下钩子入口显式补执行位。
-- **CI 供应链守卫**：workflow 全部 action 按 commit SHA 固定，并由 `scripts/check-action-pinning.py` 联网核实 SHA 与行尾注释版本互相吻合（取不回 refs 即 fail-closed）。
-- **跨产物一致性门禁扩到 15 项**：双语 README 与宿主矩阵对拍、两个 CLI 的能力契约、两份资产同步器常量等价、CHANGELOG 归档校验等，漂移即红。
-- **宿主覆盖**：Qoder（`.qoder/skills`）与 CodeBuddy（`.codebuddy/skills`）技能目录落地，中英 README 同步标注。
+- **Antigravity（CLI & App）与 Cursor 原生插件**：新增 `.antigravity-plugin/`（含 `rules/AGENTS.md` 与 `hooks.json`）、`.cursor-plugin/`（marketplace + plugin + rules），可一键安装并在 CLI 与 App 间同步规则/钩子。
+- **6 个新工作区宿主**：Windsurf/Cascade、GitHub Copilot 原生 `.github/`、Cline、OpenCode、AWS Kiro，与既有 Qoder / CodeBuddy / Trae 通道并列；双语 README 宿主矩阵同步。
+- **npm CLI 模块化并补齐能力**：`lib/` 拆分与 PyPI 同构，`scan` / `hosts` 不再缺失，`--capabilities` 恢复 `cli` / `version` / `commands`；默认 `install` 与 PyPI 一致地落 8 家宿主并写 v3 安装戳。
+- **规则单一事实源**：`docs/RULES.source.md` 生成全部宿主规则与清单，生成产物由 5 个扩到 12 个，漂移由 `gen-host-artifacts.py --check` 拦住。
+- **官方 schema 校验**：`scripts/validate-plugins.py` 按 Antigravity / Cursor 官方规范校验清单，已接入 CI。
+- **发版前门禁修复**：Cursor 规则文件 CRLF 回退为 LF、npm `--capabilities` 字段恢复、多宿主化后的两条测试基线更新。
 
 ## Assets
 

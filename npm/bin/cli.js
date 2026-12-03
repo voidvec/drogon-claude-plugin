@@ -130,7 +130,7 @@ function cmdVersion() {
 function main() {
   const args = parseArgv(process.argv.slice(2))
   if (args.capabilities) {
-    console.log(JSON.stringify({ commands: COMMANDS }, null, 2))
+    console.log(JSON.stringify({ cli: 'npm', version: PKG.version, commands: COMMANDS }, null, 2))
     return 0
   }
   if (args.help || !args.command) {
