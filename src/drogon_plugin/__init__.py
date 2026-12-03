@@ -7,9 +7,9 @@
 插件本体仓库: https://github.com/voidvec/drogon-claude-plugin
 """
 
-__version__ = "0.5.1"
+__version__ = "0.6.0"
 
 # 打包进 wheel 的插件资产
-PLUGIN_VERSION = "0.5.1"
+PLUGIN_VERSION = "0.6.0"
 
 __all__ = ["__version__", "PLUGIN_VERSION"]

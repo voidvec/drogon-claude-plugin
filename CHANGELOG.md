@@ -2,9 +2,34 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-发布流程：**把 `[Unreleased]` 归档为 `## [X.Y.Z] - YYYY-MM-DD` → 改 `VERSION`（版本号唯一事实源）→ `python scripts/gen-host-artifacts.py` 同步其余各处（7 条版本字段 + 5 个生成产物；勿手改任何清单版本号）→ 过门禁（`gen-host-artifacts.py --check`、`check-consistency.py`（含 CHANGELOG 归档项）、`pytest tests/`）→ 提交 → 打 tag `vX.Y.Z` 推送**（tag 名必须与 `VERSION` 一致，publish.yml 已加断言），CI 自动发布 PyPI + npm + GitHub Release。
+发布流程：**把 `[Unreleased]` 归档为 `## [X.Y.Z] - YYYY-MM-DD` → 改 `VERSION`（版本号唯一事实源）→ `python scripts/gen-host-artifacts.py` 同步其余各处（7 条版本字段 + 12 个生成产物；勿手改任何清单版本号）→ 过门禁（`gen-host-artifacts.py --check`、`check-consistency.py`（含 CHANGELOG 归档项）、`pytest tests/`）→ 提交 → 打 tag `vX.Y.Z` 推送**（tag 名必须与 `VERSION` 一致，publish.yml 已加断言），CI 自动发布 PyPI + npm + GitHub Release。
 
 ## [Unreleased]
+
+## [0.6.0] - 2026-12-03
+
+### Added — 多宿主扩展（Antigravity / Cursor 原生插件 + 6 个新工作区宿主）
+
+- **Antigravity（CLI & App）原生插件**：新增 `.antigravity-plugin/plugin.json`（按官方 `plugin.json` schema，`additionalProperties: false`）、`rules/AGENTS.md`、`hooks.json`（`PreToolUse` 调 `scripts/antigravity-hook.py`，与 Claude Code 的 PostToolUse 扫描同口径）与 `assets/logo.svg`；CLI 与 App 间由同一份规则/钩子声明自动同步。工作区级落点 `--host antigravity` → `.agents/skills/` + `.agents/rules/drogon-plugin.md`。
+- **Cursor 原生插件**：新增 `.cursor-plugin/plugin.json` + `.cursor-plugin/marketplace.json`（Customize → From GitHub Repository 一键安装）与 `.cursor-plugin/rules/drogon-plugin.mdc`；原有工作区级 `--host cursor` 通道保留。
+- **新增工作区宿主**：Windsurf/Cascade（`.windsurf/skills` + rules）、GitHub Copilot 原生 `.github/` 通道（`.github/skills` + instructions）、Cline（`.cline/skills` + `.clinerules`）、OpenCode（`.opencode/skills` + `AGENTS.md`）、AWS Kiro（`.kiro/skills` + steering）。双语 README 宿主矩阵同步。
+- **插件规范校验器** `scripts/validate-plugins.py`：严格对照 Antigravity / Cursor 官方 schema 校验清单与规则文件，环境内存在 `agy` 时追加 `agy plugin validate`；已接入 CI（含清单 JSON 与 `hooks.json` 解析）。
+
+### Changed — 两个 CLI 模块化并对齐能力契约
+
+- **PyPI CLI 拆分**为 `cli.py`（分发）+ `fs_ops.py` / `hosts.py` / `installer.py` / `scanner.py`；**npm CLI 同构拆分**为 `bin/cli.js` + `lib/{hosts,fs-ops,installer,scanner}.mjs`，`files` 列表加入 `lib/`。
+- **npm 补齐 `scan` / `hosts`**，`plugin-capabilities.json` 的 `known_gaps.npm` 由「缺 scan/hosts」收敛为 0 缺口；`--capabilities` 恢复机器可读的 `cli` / `version` / `commands` 字段。
+- **npm 默认 `install` 与 PyPI 一致**：落到 8 家工作区宿主（`ALL_HOSTS`）并写 v3 安装戳；`--host` 仍可精确收敛。跨 CLI 的 `upgrade` 以落盘戳为准，不按 `ALL_HOSTS` 扩围。
+
+### Added — 规则单一事实源
+
+- `docs/RULES.source.md` 成为 `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` / `rules/AGENTS.md` 的唯一事实源；生成器产物由 5 个扩到 12 个（新增 Antigravity、Cursor、Codex 原生清单与规则文件）。
+
+### Fixed — 发版前门禁修复
+
+- **`.cursor-plugin/rules/drogon-plugin.mdc` 换行污染**：提交进仓库的版本带 CRLF，生成器按 LF 读写因此 `--check` 判漂移；已按 F13 口径重新生成（LF）。
+- **npm `--capabilities` 字段回退**：模块化重写时丢了 `cli` / `version` 字段，能力契约测试见红；已恢复。
+- **多宿主化后的两条测试基线**：残缺包诊断用例改为连同 `lib/` 一起复制（否则 Node 在 import 阶段就 `ERR_MODULE_NOT_FOUND`，测不到缺资产路径）；npm 装后 py `upgrade` 的 F6 用例改为单宿主 `cursor` + 断言安装戳不扩围。
 
 ## [0.5.1] - 2026-11-13
 
