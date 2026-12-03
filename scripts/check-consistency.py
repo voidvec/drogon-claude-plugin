@@ -265,8 +265,8 @@ def _check_no_hardcoded_skill_count() -> "list[str]":
          的检查会静默通过)。回归来源:本轮真实踩到过。
     """
     problems = []
-    clis = (("src/drogon_plugin/cli.py", r"_bundled_skill_count\("),
-            ("npm/bin/cli.js", r"bundledSkillCount\("))
+    clis = (("src/drogon_plugin/fs_ops.py", r"_bundled_skill_count\("),
+            ("npm/lib/fs-ops.mjs", r"bundledSkillCount\("))
     forbidden = (
         (r"EXPECTED_SKILLS\s*[:=]\s*\d+", "技能数应实枚举,不得定义数字常量"),
         (r"\bEXPECTED_SKILLS\b", "该常量已移除:技能数须由 assets 目录实枚举"),
@@ -351,7 +351,7 @@ def _check_rule_files_have_no_control_chars() -> "list[str]":
     导致宿主解析失败、规则注入静默失效。
     """
     problems = []
-    for rel in ("CLAUDE.md", "AGENTS.md", "GEMINI.md"):
+    for rel in ("docs/RULES.source.md", "CLAUDE.md", "AGENTS.md", "GEMINI.md", "rules/AGENTS.md"):
         if not (REPO / rel).is_file():
             continue
         text = read(rel)
@@ -363,8 +363,8 @@ def _check_rule_files_have_no_control_chars() -> "list[str]":
 
 def _check_npm_managed_entries_match_sync() -> "list[str]":
     """npm CLI 回退模式的受管条目必须与 npm 侧资产同步器的 ASSETS+FILES 等价。"""
-    npm_src = read("npm/bin/cli.js")
-    m = re.search(r"const MANAGED_ENTRIES = new Set\(\[([\s\S]*?)\]\)", npm_src)
+    npm_src = read("npm/lib/fs-ops.mjs")
+    m = re.search(r"MANAGED_ENTRIES = new Set\(\[([\s\S]*?)\]\)", npm_src)
     if not m:
         return ["npm/bin/cli.js: 未找到 MANAGED_ENTRIES(回退模式的受管资产清单)"]
     managed = set(_parse_quoted(m.group(1)))
@@ -441,7 +441,7 @@ def _check_marketplace_local_sources() -> "list[str]":
     都盖。`.` / 绝对路径形态会让宿主解析失败,且只在使用者安装时才暴露。
     """
     problems = []
-    for rel in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"):
+    for rel in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", ".cursor-plugin/marketplace.json"):
         data = json.loads(read(rel))
         for e in data.get("plugins", []):
             src = e.get("source")
@@ -463,7 +463,7 @@ def _check_npm_hooks_keep_exec_bit() -> "list[str]":
     落地即失去 x 位 → 宿主执行 command 时 Permission denied,钩子静默失效。
     静态守卫:四个钩子文件都出现在 chmod 逻辑覆盖的文件清单里。
     """
-    src = read("npm/bin/cli.js")
+    src = read("npm/lib/fs-ops.mjs")
     if "chmodSync" not in src:
         return ["npm/bin/cli.js: 复制资产后无 chmodSync —— POSIX 下钩子脚本丢可执行位(P2)"]
     problems = []

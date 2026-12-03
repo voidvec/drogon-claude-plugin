@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Drogon C++ Backend Plugin Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#67E8F9"/>
+    </linearGradient>
+  </defs>
+  <!-- ~10% transparent padding around 204x204 rounded square -->
+  <rect x="26" y="26" width="204" height="204" rx="44" fill="url(#bg)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="3"/>
+  <!-- Stylized D + async event-loop ring -->
+  <path d="M78 72 H122 C156 72 180 95 180 128 C180 161 156 184 122 184 H78 Z" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round"/>
+  <!-- Async loop wave inside -->
+  <path d="M98 128 C108 108 122 108 130 128 C138 148 152 148 160 128" fill="none" stroke="url(#accent)" stroke-width="11" stroke-linecap="round"/>
+  <!-- C++ subtle plus nodes -->
+  <circle cx="192" cy="76" r="7" fill="#67E8F9"/>
+  <circle cx="192" cy="180" r="7" fill="#67E8F9"/>
+</svg>

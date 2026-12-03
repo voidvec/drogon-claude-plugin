@@ -22,12 +22,18 @@ A [Claude Code](https://docs.anthropic.com/en/docs/claude-code/plugins) / [ZCode
 | **Claude Code** | `claude plugin marketplace add https://github.com/voidvec/drogon-claude-plugin` → `claude plugin install drogon` | skills + rules injection + PostToolUse hook |
 | **ZCode** | Add the same marketplace in ZCode's plugin manager → install `drogon` | same as Claude Code |
 | **Codex CLI** | `codex plugin marketplace add voidvec/drogon-claude-plugin` → `codex plugin add drogon@drogon-claude-plugin`; then **review & trust** in the `/plugins` panel (plugin hooks don't run until trusted) | skills + AGENTS.md rules + hooks |
-| **Cursor** | `drogon-claude-plugin install --host cursor` in your project → `.cursor/skills/` + `.cursor/rules/` | skills + rules |
+| **Cursor** | Native plugin via `.cursor-plugin/marketplace.json` + `.cursor-plugin/plugin.json` (From GitHub Repository in Customize); or workspace: `drogon-claude-plugin install --host cursor` → `.cursor/skills/` + `.cursor/rules/` | skills + rules |
 | **VS Code (Copilot)** | `drogon-claude-plugin install --host copilot` → `.agents/skills/` + `AGENTS.md` | skills + rules |
 | **Gemini CLI** | `gemini extensions install https://github.com/voidvec/drogon-claude-plugin` | skills + GEMINI.md context |
 | **Qoder** | `drogon-claude-plugin install --host qoder` → `.qoder/skills/` + `AGENTS.md` | skills + rules (skill dir pending on-device verification) |
 | **CodeBuddy** | `drogon-claude-plugin install --host codebuddy` → `.codebuddy/skills/` + `CODEBUDDY.md` | skills + rules (skill dir pending on-device verification) |
 | **Trae** | `drogon-claude-plugin install` (drops `.trae/skills/` + `AGENTS.md`) | skills + rules |
+| **Antigravity (CLI & App)** | Native plugin: `agy plugin install ./drogon-claude-plugin` (syncs CLI & App via `.antigravity-plugin/plugin.json` + `rules/AGENTS.md` + `hooks.json`); or workspace: `drogon-claude-plugin install --host antigravity` → `.agents/skills/` + `.agents/rules/drogon-plugin.md` | skills + always-on rules + PreToolUse hook |
+| **Windsurf (Cascade)** | `drogon-claude-plugin install --host windsurf` → `.windsurf/skills/` + `.windsurf/rules/drogon-plugin.md` | skills + always-on rules |
+| **GitHub Copilot (Native `.github/`)** | `drogon-claude-plugin install --host copilot-github` → `.github/skills/` + `.github/instructions/drogon-plugin.instructions.md` | skills + path-scoped instructions |
+| **Cline** | `drogon-claude-plugin install --host cline` → `.cline/skills/` + `.clinerules/drogon-plugin.md` | skills + workspace rules |
+| **OpenCode** | `drogon-claude-plugin install --host opencode` → `.opencode/skills/` + `AGENTS.md` | skills + AGENTS.md rules |
+| **AWS Kiro** | `drogon-claude-plugin install --host kiro` → `.kiro/skills/` + `.kiro/steering/drogon-plugin.md` | skills + steering rules |
 
 Maintenance tiers: **Tier 1** (actively maintained) — Claude Code, ZCode, Codex, Cursor, VS Code + `.agents` fallback. **Best effort** — Gemini CLI, Qoder, CodeBuddy, Trae.
 

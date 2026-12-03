@@ -1,0 +1,17 @@
+{
+  "name": "drogon-claude-plugin",
+  "owner": {
+    "name": "voidvec"
+  },
+  "metadata": {
+    "description": "Drogon C++ backend rules & skills: correct async code, avoiding callback / event-loop pitfalls. Works with Claude Code, ZCode, Codex, Cursor, VS Code (Copilot), Gemini CLI and any AGENTS.md-compatible agent.",
+    "version": "0.5.1"
+  },
+  "plugins": [
+    {
+      "name": "drogon",
+      "source": "./",
+      "description": "Drogon C++ backend rules & skills: correct async code, avoiding callback / event-loop pitfalls. Works with Claude Code, ZCode, Codex, Cursor, VS Code (Copilot), Gemini CLI and any AGENTS.md-compatible agent."
+    }
+  ]
+}

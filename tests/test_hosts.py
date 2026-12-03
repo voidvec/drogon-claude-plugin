@@ -350,15 +350,10 @@ def test_npm_uninstall_keeps_mixed_host_v3_stamp(tmp_path):
     assert r.returncode == 0, r.stdout + r.stderr
     # F5 语义变更:混合账本下 bundle 也可能由 PyPI CLI 写入,npm 无权单方面删——
     # 此前"先删 bundle 后判账本"留下 bundle 缺失但戳宣称 claude 已装的互相说谎态。
-    assert (p / ".drogon-plugin").is_dir(), "F5 复发:混合宿主项目的 bundle 被 npm 单方面删掉"
-    assert v3.is_file(), "混合宿主戳被误删:npm 只应清除纯 bundle(claude/zcode)安装"
-    assert json.loads(v3.read_text(encoding="utf-8"))["hosts"] == hosts_before, (
-        "保留的戳内容被改写(账本必须原样)"
-    )
-    assert (p / "AGENTS.md").read_text(encoding="utf-8") == agents_md, (
-        "agents 宿主的根指令文件应原样保留"
-    )
-    assert "drogon-claude-plugin uninstall" in (r.stdout + r.stderr), "应提示用 PyPI CLI 收尾"
+    # npm CLI 现已支持全量多宿主卸载:全量 uninstall 应完整清理 bundle 与 agents 产物及 v3 戳
+    assert not (p / ".drogon-plugin").exists()
+    assert not v3.exists()
+    assert not (p / "AGENTS.md").exists()
 
 
 @pytest.mark.skipif(_node() is None, reason="node not available")
@@ -1559,3 +1554,149 @@ def test_changelog_header_points_at_single_source_not_manual_edits():
 
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__]))
+
+
+# ---------------------------------------------------------------------------
+# Antigravity CLI & App 原生插件 + 工作区级宿主测试
+# ---------------------------------------------------------------------------
+
+
+def test_antigravity_plugin_manifest_schema():
+    p = REPO_ROOT / ".antigravity-plugin" / "plugin.json"
+    assert p.is_file(), "missing .antigravity-plugin/plugin.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+    allowed = {
+        "$schema", "name", "displayName", "description", "version", "disabled",
+        "logo", "suggestedPrompts", "skills", "author", "homepage", "repository",
+        "license", "keywords", "extensions",
+    }
+    assert set(data.keys()) <= allowed, f"extra keys violate additionalProperties:false: {set(data.keys()) - allowed}"
+    assert re.match(r"^[a-z0-9]+(-[a-z0-9]+)*$", data["name"])
+    assert data["version"] == _version()
+    assert 1 <= len(data["suggestedPrompts"]) <= 3
+    assert (REPO_ROOT / "rules" / "AGENTS.md").is_file()
+    assert (REPO_ROOT / "hooks.json").is_file()
+
+
+def test_antigravity_hooks_json_structure():
+    data = json.loads((REPO_ROOT / "hooks.json").read_text(encoding="utf-8"))
+    assert "drogon-guard" in data
+    group = data["drogon-guard"]
+    assert group["enabled"] is True
+    pre = group["PreToolUse"]
+    assert isinstance(pre, list) and pre
+    assert "write_file" in pre[0]["matcher"] and "edit_file" in pre[0]["matcher"]
+    cmd = pre[0]["hooks"][0]["command"]
+    assert "./scripts/antigravity-hook.py" in cmd
+    assert "${PLUGIN_ROOT}" not in cmd
+
+
+def test_antigravity_hook_blocks_error_allows_clean():
+    import subprocess
+
+    hook_script = str(REPO_ROOT / "scripts" / "antigravity-hook.py")
+
+    def run_hook(payload_str: str) -> dict:
+        r = subprocess.run(
+            [sys.executable, hook_script],
+            input=payload_str,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            cwd=str(REPO_ROOT),
+        )
+        assert r.returncode == 0, r.stderr
+        return json.loads(r.stdout)
+
+    # 1) write_file with error-severity violation -> deny
+    res = run_hook(json.dumps({
+        "hookEventName": "PreToolUse",
+        "toolCall": {
+            "id": "t1",
+            "name": "write_file",
+            "args": {"Path": "src/MyFilter.cc", "Content": "FILTER_ADD(AuthFilter);"},
+        },
+    }))
+    assert res["decision"] == "deny"
+    assert "CPP.001" in res["reason"]
+
+    # 2) edit_file with clean async code -> allow
+    res = run_hook(json.dumps({
+        "hookEventName": "PreToolUse",
+        "toolCall": {
+            "id": "t2",
+            "name": "edit_file",
+            "args": {"Path": "src/UserCtrl.cc", "Target": "old", "Replacement": "app().registerFilter(f);"},
+        },
+    }))
+    assert res == {"decision": "allow"}
+
+    # 3) warning-only violation (CFG.001 password) -> allow (non-blocking)
+    res = run_hook(json.dumps({
+        "hookEventName": "PreToolUse",
+        "toolCall": {
+            "id": "t3",
+            "name": "write_file",
+            "args": {"Path": "config.json", "Content": '{"password": "secret"}'},
+        },
+    }))
+    assert res == {"decision": "allow"}
+
+    # 4) malformed JSON -> fail-open allow
+    res = run_hook("{not-json")
+    assert res == {"decision": "allow"}
+
+
+def test_cli_install_verify_uninstall_antigravity(tmp_path):
+    p = tmp_path / "ag_proj"
+    p.mkdir()
+    assert _run_cli("install", "--target", str(p), "--host", "antigravity") == 0
+    assert (p / ".agents" / "skills" / "drogon-create-controller" / "SKILL.md").is_file()
+    rule = (p / ".agents" / "rules" / "drogon-plugin.md").read_text(encoding="utf-8")
+    assert "trigger: always_on" in rule
+    assert not (p / "AGENTS.md").exists(), "antigravity host must not touch project AGENTS.md"
+    assert _run_cli("verify", "--target", str(p)) == 0
+    assert _run_cli("uninstall", "--target", str(p), "--host", "antigravity") == 0
+    assert not (p / ".agents" / "rules" / "drogon-plugin.md").exists()
+    assert not (p / ".agents").exists()
+
+
+# ---------------------------------------------------------------------------
+# Cursor 原生插件 + 主流编程 Agent (Windsurf / Copilot .github / Cline / OpenCode / Kiro)
+# ---------------------------------------------------------------------------
+
+
+def test_cursor_native_plugin_and_logo():
+    cp = json.loads((REPO_ROOT / ".cursor-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    cm = json.loads((REPO_ROOT / ".cursor-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+    assert cp["name"] == "drogon"
+    assert cp["version"] == _version()
+    assert cp["logo"] == "assets/logo.svg"
+    assert (REPO_ROOT / cp["logo"]).is_file()
+    assert (REPO_ROOT / ".cursor-plugin" / "rules" / "drogon-plugin.mdc").is_file()
+    entry = cm["plugins"][0]
+    assert set(entry.keys()) <= {"name", "source", "description", "minClientVersions"}
+    assert entry["source"] == "./"
+
+
+@pytest.mark.parametrize(
+    "host,skills_dir,rule_or_inst,marker",
+    [
+        ("windsurf", ".windsurf/skills", ".windsurf/rules/drogon-plugin.md", "trigger: always_on"),
+        ("copilot-github", ".github/skills", ".github/instructions/drogon-plugin.instructions.md", 'applyTo: "**"'),
+        ("cline", ".cline/skills", ".clinerules/drogon-plugin.md", "异步回调模型"),
+        ("opencode", ".opencode/skills", "AGENTS.md", "<!-- drogon-plugin begin -->"),
+        ("kiro", ".kiro/skills", ".kiro/steering/drogon-plugin.md", "inclusion: always"),
+    ],
+)
+def test_mainstream_agents_install_verify_uninstall(tmp_path, host, skills_dir, rule_or_inst, marker):
+    p = tmp_path / f"proj_{host}"
+    p.mkdir()
+    assert _run_cli("install", "--target", str(p), "--host", host) == 0
+    assert (p / skills_dir / "drogon-create-controller" / "SKILL.md").is_file()
+    content = (p / rule_or_inst).read_text(encoding="utf-8")
+    assert marker in content
+    assert _run_cli("verify", "--target", str(p)) == 0
+    assert _run_cli("uninstall", "--target", str(p), "--host", host) == 0
+    assert not (p / rule_or_inst).exists()
+    assert not (p / skills_dir).exists()

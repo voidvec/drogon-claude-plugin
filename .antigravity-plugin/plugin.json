@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "drogon",
+  "displayName": "Drogon C++ Backend",
+  "version": "0.5.1",
+  "logo": "assets/logo.svg",
+  "description": "Drogon C++ backend rules, 22 code-generation skills, and API-violation hooks for correct async callback, coroutine, and event-loop code.",
+  "suggestedPrompts": [
+    "Create a Drogon async HttpController with coroutine handler and JSON response",
+    "Generate Drogon PostgreSQL db_clients config and async ORM CRUD repository",
+    "Review my Drogon C++ handlers, CSP views, and config files for async or API pitfalls"
+  ],
+  "author": {
+    "name": "voidvec",
+    "url": "https://github.com/voidvec"
+  },
+  "homepage": "https://github.com/voidvec/drogon-claude-plugin#readme",
+  "repository": "https://github.com/voidvec/drogon-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "drogon",
+    "cpp",
+    "c++",
+    "web-framework",
+    "async",
+    "http-server",
+    "orm",
+    "backend"
+  ]
+}

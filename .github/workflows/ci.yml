@@ -42,7 +42,7 @@ jobs:
       - name: Validate manifests are valid JSON
         shell: bash
         run: |
-          python -c "import json,glob; [json.load(open(f,encoding='utf-8')) for f in glob.glob('.claude-plugin/*.json')+glob.glob('.zcode-plugin/*.json')+glob.glob('hooks/*.json')]; print('manifests OK')"
+          python -c "import json,glob; [json.load(open(f,encoding='utf-8')) for f in glob.glob('.claude-plugin/*.json')+glob.glob('.zcode-plugin/*.json')+glob.glob('.antigravity-plugin/*.json')+glob.glob('.cursor-plugin/*.json')+glob.glob('hooks/*.json')+['hooks.json']]; print('manifests OK')"
 
       - name: Assert skill inventory sanity (floor, not a magic number)
         shell: bash
@@ -59,6 +59,10 @@ jobs:
         shell: bash
         run: python scripts/check-consistency.py
 
+      - name: Validate Antigravity & Cursor plugin schemas (multi-tool CI)
+        shell: bash
+        run: python scripts/validate-plugins.py
+
       - name: Generate packaged assets for CLI tests
         shell: bash
         run: python scripts/sync-assets.py
@@ -69,7 +73,7 @@ jobs:
 
       - name: Python syntax check for hook
         shell: bash
-        run: python -m py_compile hooks/posttooluse.py
+        run: python -m py_compile hooks/posttooluse.py scripts/antigravity-hook.py scripts/validate-plugins.py
 
       - name: Hook dry-run on a clean payload
         shell: bash

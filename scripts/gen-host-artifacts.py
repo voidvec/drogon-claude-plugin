@@ -29,6 +29,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 VERSION_FILE = REPO / "VERSION"
+RULES_SOURCE = REPO / "docs" / "RULES.source.md"
 
 REPO_URL = "https://github.com/voidvec/drogon-claude-plugin"
 DESCRIPTION = (
@@ -84,6 +85,39 @@ def build_agents_md(claude_md: str, version: str) -> str:
         "若当前环境只落了规则文件,路由表仍可作为 drogon 领域地图使用。\n"
     )
     return header + note + skills_note + "\n" + content + "\n"
+
+
+
+
+CLAUDE_INSTALL_FOOTER = """## 安装 / 升级
+
+- **Claude Code**：`claude plugin marketplace add https://github.com/voidvec/drogon-claude-plugin` → `claude plugin install drogon` → 升级 `claude plugin update drogon`。
+- **ZCode**：在插件管理中添加同一 marketplace（GitHub 源）后安装 `drogon`。
+- **CLI 安装器**（PyPI 主维护 / npm 兼容，`drogon-claude-plugin` 命令）：`install` / `verify` / `upgrade` / `uninstall`，资产装入项目 `.drogon-plugin/`，不触碰项目自有文件。
+"""
+
+
+def _strip_rule_header(md_text: str) -> str:
+    body = md_text.split("\n## 安装 / 升级\n")[0].rstrip()
+    lines = body.split("\n")
+    i = 1 if lines and lines[0].startswith("# ") else 0
+    while i < len(lines) and (lines[i].startswith(">") or lines[i].strip() == ""):
+        i += 1
+    return "\n".join(lines[i:]).lstrip("\n")
+
+
+def build_claude_md(rules_source: str, version: str) -> str:
+    """从宿主中立的 docs/RULES.source.md 派生 CLAUDE.md(含 Claude/ZCode 导语与安装节)。"""
+    content = _strip_rule_header(rules_source)
+    header = (
+        "# Drogon 后端开发规则\n\n"
+        f"> 本文件由 `drogon` 插件 v{version} 自动生成（源：`docs/RULES.source.md`；"
+        "重新生成：`python scripts/gen-host-artifacts.py`），适用于 Claude Code / ZCode 双宿主。规则针对 drogon v1.9.13。\n"
+        ">\n"
+        "> **本文只列顶层纪律（跨所有任务的高频陷阱）+ Skill 路由表**。具体模板、API 速查、配置格式等详细知识已下沉到各 Skill 的 "
+        "`references/code-guide.md`，按需加载——遇到对应任务时**主动调用对应 Skill**，不要凭记忆写代码。\n\n"
+    )
+    return header + content + "\n\n" + CLAUDE_INSTALL_FOOTER
 
 
 # ---------------------------------------------------------------------------
@@ -145,6 +179,123 @@ def build_gemini_extension_json(version: str) -> str:
         "contextFileName": "GEMINI.md",
     }
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+
+
+def build_antigravity_plugin_json(version: str) -> str:
+    """Antigravity 原生插件清单(.antigravity-plugin/plugin.json)。
+
+    遵循 https://antigravity.google/schemas/v1/plugin.json (additionalProperties: false)。
+    同时适用于 Antigravity CLI (`agy plugin install`) 与 Antigravity App (跨端同步)。
+    """
+    data = {
+        "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+        "name": "drogon",
+        "displayName": "Drogon C++ Backend",
+        "version": version,
+        "logo": "assets/logo.svg",
+        "description": (
+            f"Drogon C++ backend rules, {skill_count()} code-generation skills, and API-violation "
+            "hooks for correct async callback, coroutine, and event-loop code."
+        ),
+        "suggestedPrompts": [
+            "Create a Drogon async HttpController with coroutine handler and JSON response",
+            "Generate Drogon PostgreSQL db_clients config and async ORM CRUD repository",
+            "Review my Drogon C++ handlers, CSP views, and config files for async or API pitfalls",
+        ],
+        "author": {"name": "voidvec", "url": "https://github.com/voidvec"},
+        "homepage": REPO_URL + "#readme",
+        "repository": REPO_URL,
+        "license": "MIT",
+        "keywords": KEYWORDS,
+    }
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def build_antigravity_hooks_json() -> str:
+    """Antigravity 原生插件生命周期钩子(hooks.json)。
+
+    遵循 https://antigravity.google/docs/build-plugins/#lifecycle-hooks:
+    顶层为命名钩子组,相对路径以 <plugin-root> 为工作目录。
+    """
+    data = {
+        "drogon-guard": {
+            "enabled": True,
+            "PreToolUse": [
+                {
+                    "matcher": "write_file|edit_file",
+                    "hooks": [
+                        {
+                            "type": "command",
+                            "command": "python3 ./scripts/antigravity-hook.py",
+                            "timeout": 10,
+                        }
+                    ],
+                }
+            ],
+        }
+    }
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+
+
+def build_cursor_plugin_json(version: str) -> str:
+    """Cursor 原生插件清单(.cursor-plugin/plugin.json)。
+
+    遵循 https://cursor.com/docs/reference/plugins:
+    显式指向 ./skills/ 与 ./.cursor-plugin/rules(与 Antigravity 的 rules/AGENTS.md 隔离,零冲突)。
+    """
+    data = {
+        "name": "drogon",
+        "version": version,
+        "description": DESCRIPTION_EN,
+        "author": {"name": "voidvec"},
+        "homepage": REPO_URL + "#readme",
+        "repository": REPO_URL,
+        "license": "MIT",
+        "keywords": KEYWORDS,
+        "logo": "assets/logo.svg",
+        "skills": "./skills/",
+        "rules": "./.cursor-plugin/rules",
+    }
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def build_cursor_marketplace_json(version: str) -> str:
+    """Cursor 原生 marketplace 清单(.cursor-plugin/marketplace.json)。
+
+    遵循 https://cursor.com/docs/reference/plugins 及 cursor/plugins#281:
+    插件条目严格使用精简白名单字段(name / source / description),keywords 等归属 plugin.json。
+    """
+    data = {
+        "name": "drogon-claude-plugin",
+        "owner": {"name": "voidvec"},
+        "metadata": {
+            "description": DESCRIPTION_EN,
+            "version": version,
+        },
+        "plugins": [
+            {
+                "name": "drogon",
+                "source": "./",
+                "description": DESCRIPTION_EN,
+            }
+        ],
+    }
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def build_cursor_rule_mdc(agents_md: str) -> str:
+    """Cursor 原生插件规则文件(.cursor-plugin/rules/drogon-plugin.mdc)。"""
+    return (
+        "---\n"
+        "description: Drogon C++ 后端开发规则(异步回调/事件循环纪律 + Skill 路由)\n"
+        "alwaysApply: true\n"
+        "---\n\n"
+        + agents_md
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -234,15 +385,23 @@ def _write_lf(path: Path, text: str) -> None:
 
 def generate(version: str) -> list:
     written = []
-    claude_md = (REPO / "CLAUDE.md").read_text(encoding="utf-8")
-    agents_md = build_agents_md(claude_md, version)
+    rules_source = RULES_SOURCE.read_text(encoding="utf-8")
+    agents_md = build_agents_md(rules_source, version)
+    claude_md = build_claude_md(rules_source, version)
 
     outputs = {
+        "CLAUDE.md": claude_md,
         "AGENTS.md": agents_md,
         "GEMINI.md": agents_md,
         "gemini-extension.json": build_gemini_extension_json(version),
         ".codex-plugin/plugin.json": build_codex_plugin_json(version),
         ".agents/plugins/marketplace.json": build_codex_marketplace_json(version),
+        ".antigravity-plugin/plugin.json": build_antigravity_plugin_json(version),
+        "rules/AGENTS.md": agents_md,
+        "hooks.json": build_antigravity_hooks_json(),
+        ".cursor-plugin/plugin.json": build_cursor_plugin_json(version),
+        ".cursor-plugin/marketplace.json": build_cursor_marketplace_json(version),
+        ".cursor-plugin/rules/drogon-plugin.mdc": build_cursor_rule_mdc(agents_md),
     }
     for rel, content in outputs.items():
         p = REPO / rel
@@ -263,13 +422,22 @@ def generate(version: str) -> list:
 def check(version: str) -> list:
     """返回不一致项列表(空 = 全部最新)。"""
     problems = []
-    claude_md = (REPO / "CLAUDE.md").read_text(encoding="utf-8")
+    rules_source = RULES_SOURCE.read_text(encoding="utf-8")
+    agents_md = build_agents_md(rules_source, version)
+    claude_md = build_claude_md(rules_source, version)
     expect = {
-        "AGENTS.md": build_agents_md(claude_md, version),
-        "GEMINI.md": build_agents_md(claude_md, version),
+        "CLAUDE.md": claude_md,
+        "AGENTS.md": agents_md,
+        "GEMINI.md": agents_md,
         "gemini-extension.json": build_gemini_extension_json(version),
         ".codex-plugin/plugin.json": build_codex_plugin_json(version),
         ".agents/plugins/marketplace.json": build_codex_marketplace_json(version),
+        ".antigravity-plugin/plugin.json": build_antigravity_plugin_json(version),
+        "rules/AGENTS.md": agents_md,
+        "hooks.json": build_antigravity_hooks_json(),
+        ".cursor-plugin/plugin.json": build_cursor_plugin_json(version),
+        ".cursor-plugin/marketplace.json": build_cursor_marketplace_json(version),
+        ".cursor-plugin/rules/drogon-plugin.mdc": build_cursor_rule_mdc(agents_md),
     }
     for rel, content in expect.items():
         p = REPO / rel

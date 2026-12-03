@@ -22,12 +22,18 @@
 | **Claude Code** | `claude plugin marketplace add https://github.com/voidvec/drogon-claude-plugin` → `claude plugin install drogon` | 技能 + 规则注入 + PostToolUse 钩子 |
 | **ZCode** | 在 ZCode 插件管理添加同一 marketplace → 安装 `drogon` | 与 Claude Code 一致 |
 | **Codex CLI** | `codex plugin marketplace add voidvec/drogon-claude-plugin` → `codex plugin add drogon@drogon-claude-plugin`;装后在 `/plugins` 面板 **review & trust**（信任前插件钩子不运行） | 技能 + AGENTS.md 规则 + 钩子 |
-| **Cursor** | 项目内 `drogon-claude-plugin install --host cursor` → `.cursor/skills/` + `.cursor/rules/` | 技能 + 规则 |
+| **Cursor** | 原生插件：经 `.cursor-plugin/marketplace.json` + `.cursor-plugin/plugin.json`（Customize → From GitHub Repository 一键安装）；或工作区级：`drogon-claude-plugin install --host cursor` → `.cursor/skills/` + `.cursor/rules/` | 技能 + 规则 |
 | **VS Code (Copilot)** | `drogon-claude-plugin install --host copilot` → `.agents/skills/` + `AGENTS.md` | 技能 + 规则 |
 | **Gemini CLI** | `gemini extensions install https://github.com/voidvec/drogon-claude-plugin` | 技能 + GEMINI.md 上下文 |
 | **Qoder** | 项目内 `drogon-claude-plugin install --host qoder` → `.qoder/skills/` + `AGENTS.md` | 技能 + 规则（技能目录待真机核验） |
 | **CodeBuddy** | `drogon-claude-plugin install --host codebuddy` → `.codebuddy/skills/` + `CODEBUDDY.md` | 技能 + 规则（技能目录待真机核验） |
 | **Trae** | `drogon-claude-plugin install`（落 `.trae/skills/` + `AGENTS.md`） | 技能 + 规则 |
+| **Antigravity (CLI & App)** | 原生插件：`agy plugin install ./drogon-claude-plugin`（经 `.antigravity-plugin/plugin.json` + `rules/AGENTS.md` + `hooks.json` 在 CLI 与 App 间自动同步）；或工作区级：`drogon-claude-plugin install --host antigravity` → `.agents/skills/` + `.agents/rules/drogon-plugin.md` | 技能 + 常驻规则 + PreToolUse 钩子 |
+| **Windsurf (Cascade)** | `drogon-claude-plugin install --host windsurf` → `.windsurf/skills/` + `.windsurf/rules/drogon-plugin.md` | 技能 + 常驻规则 |
+| **GitHub Copilot (Native `.github/`)** | `drogon-claude-plugin install --host copilot-github` → `.github/skills/` + `.github/instructions/drogon-plugin.instructions.md` | 技能 + 仓库指令 |
+| **Cline** | `drogon-claude-plugin install --host cline` → `.cline/skills/` + `.clinerules/drogon-plugin.md` | 技能 + 工作区规则 |
+| **OpenCode** | `drogon-claude-plugin install --host opencode` → `.opencode/skills/` + `AGENTS.md` | 技能 + AGENTS.md 规则 |
+| **AWS Kiro** | `drogon-claude-plugin install --host kiro` → `.kiro/skills/` + `.kiro/steering/drogon-plugin.md` | 技能 + Steering 规则 |
 
 维护分层：**一级维护**（持续跟进规范变化）— Claude Code、ZCode、Codex、Cursor、VS Code + `.agents` 兜底；**尽力维护** — Gemini CLI、Qoder、CodeBuddy、Trae。
 

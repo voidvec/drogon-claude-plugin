@@ -1,13 +1,14 @@
 {
   "name": "drogon-claude-plugin",
   "version": "0.5.1",
-  "description": "Drogon C++ backend plugin for Claude Code & ZCode - rules & code generation skills, plus a CLI installer (install/verify/upgrade/uninstall)",
+  "description": "Drogon C++ backend coding-agent plugin (Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilot, Cline, OpenCode, Kiro, Gemini CLI) - async rules, 22 skills & multi-host CLI",
   "type": "module",
   "bin": {
     "drogon-claude-plugin": "bin/cli.js"
   },
   "files": [
     "bin/",
+    "lib/",
     "assets/",
     "README.md",
     "README.zh-CN.md"
@@ -18,8 +19,12 @@
   },
   "keywords": [
     "drogon",
+    "coding-agent",
+    "agent-skills",
+    "antigravity",
     "claude-code",
-    "claude",
+    "cursor",
+    "codex",
     "plugin",
     "cpp",
     "c++",

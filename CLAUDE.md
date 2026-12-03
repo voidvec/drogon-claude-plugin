@@ -1,6 +1,6 @@
 # Drogon 后端开发规则
 
-> 本文件由 `drogon` 插件提供（Claude Code / ZCode 双宿主）。规则针对 drogon v1.9.13。
+> 本文件由 `drogon` 插件 v0.5.1 自动生成（源：`docs/RULES.source.md`；重新生成：`python scripts/gen-host-artifacts.py`），适用于 Claude Code / ZCode 双宿主。规则针对 drogon v1.9.13。
 >
 > **本文只列顶层纪律（跨所有任务的高频陷阱）+ Skill 路由表**。具体模板、API 速查、配置格式等详细知识已下沉到各 Skill 的 `references/code-guide.md`，按需加载——遇到对应任务时**主动调用对应 Skill**，不要凭记忆写代码。
 
@@ -70,4 +70,4 @@ Drogon 跑在 trantor 的事件循环上；配置项 `number_of_threads` 决定�
 
 - **Claude Code**：`claude plugin marketplace add https://github.com/voidvec/drogon-claude-plugin` → `claude plugin install drogon` → 升级 `claude plugin update drogon`。
 - **ZCode**：在插件管理中添加同一 marketplace（GitHub 源）后安装 `drogon`。
-- **CLI 安装器**（PyPI/npm，`drogon-claude-plugin` 命令）：`install` / `verify` / `upgrade` / `uninstall`，资产装入项目 `.drogon-plugin/`，不触碰项目自有文件。
+- **CLI 安装器**（PyPI 主维护 / npm 兼容，`drogon-claude-plugin` 命令）：`install` / `verify` / `upgrade` / `uninstall`，资产装入项目 `.drogon-plugin/`，不触碰项目自有文件。
