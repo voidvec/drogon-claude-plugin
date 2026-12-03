@@ -30,6 +30,8 @@
 - **`.cursor-plugin/rules/drogon-plugin.mdc` 换行污染**：提交进仓库的版本带 CRLF，生成器按 LF 读写因此 `--check` 判漂移；已按 F13 口径重新生成（LF）。
 - **npm `--capabilities` 字段回退**：模块化重写时丢了 `cli` / `version` 字段，能力契约测试见红；已恢复。
 - **多宿主化后的两条测试基线**：残缺包诊断用例改为连同 `lib/` 一起复制（否则 Node 在 import 阶段就 `ERR_MODULE_NOT_FOUND`，测不到缺资产路径）；npm 装后 py `upgrade` 的 F6 用例改为单宿主 `cursor` + 断言安装戳不扩围。
+- **Windows 检出换行**：`.gitattributes` 漏了 `*.mdc`，Cursor 规则在 Windows 检出为 CRLF，使 `gen-host-artifacts.py --check` 在 clean checkout 上误红；补 `*.mdc text eol=lf`，与既有全仓库文本 LF 策略对齐。
+- **CI 下界作业**：`ubuntu-latest` 已升至 26.04，`setup-python` 无 3.9 构建；`requires-python >= 3.9` 的下界作业改钉 `ubuntu-22.04`。
 
 ## [0.5.1] - 2026-11-13
 

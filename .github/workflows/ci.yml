@@ -19,7 +19,8 @@ jobs:
         python: ['3.11']
         include:
           # requires-python >=3.9:钉住下界与上界(编码/typing 漂移在这一档暴露)
-          - os: ubuntu-latest
+          # ubuntu-latest 已升至 26.04,setup-python 无 3.9 构建;下界钉在 22.04 跑。
+          - os: ubuntu-22.04
             python: '3.9'
           - os: ubuntu-latest
             python: '3.13'

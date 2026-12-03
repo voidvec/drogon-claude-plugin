@@ -9,6 +9,7 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 *.md text eol=lf
+*.mdc text eol=lf
 *.toml text eol=lf
 *.txt text eol=lf
 *.bat text eol=crlf
