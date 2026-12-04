@@ -169,3 +169,23 @@ jobs:
       - name: 比对 workflow 固定 SHA 与注释版本
         shell: bash
         run: python scripts/check-action-pinning.py
+
+  # 分支保护钉的是单个汇总作业,不是各矩阵作业——矩阵名随 OS/Python 版本调整会漂移,
+  # 钉它们会在版本 bump 后静默失效。if:always() + 显式检查三路结果:任何一路失败或
+  # 被跳过,gate 都必须红(跳过的必需检查绝不能被当成通过)。
+  ci-gate:
+    name: CI gate
+    needs: [validate-plugin, smoke-cli, action-pinning-audit]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: 除非三路全绿,否则失败
+        shell: bash
+        run: |
+          echo "validate-plugin      : ${{ needs.validate-plugin.result }}"
+          echo "smoke-cli            : ${{ needs.smoke-cli.result }}"
+          echo "action-pinning-audit : ${{ needs.action-pinning-audit.result }}"
+          test "${{ needs.validate-plugin.result }}" = success
+          test "${{ needs.smoke-cli.result }}" = success
+          test "${{ needs.action-pinning-audit.result }}" = success
+          echo "CI gate: all checks green"
