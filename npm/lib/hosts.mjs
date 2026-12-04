@@ -2,7 +2,7 @@
  * 宿主注册表、互斥集合、规则模板渲染与安装指引（对齐 src/drogon_plugin/hosts.py）。
  */
 
-export const REPO_URL = 'https://github.com/voidvec/drogon-claude-plugin'
+export const REPO_URL = 'https://github.com/voidvec/drogon-skills'
 
 export const HOSTS = {
   claude: { kind: 'bundle' },
@@ -93,7 +93,7 @@ export const HOST_HINTS = {
   claude: 'claude plugin install .drogon-plugin --scope project(已用 marketplace 则 update drogon)',
   zcode: `ZCode 插件管理 → 添加 marketplace ${REPO_URL} → 安装 drogon`,
   codex:
-    'codex plugin marketplace add voidvec/drogon-claude-plugin → codex plugin add drogon@drogon-claude-plugin;装后在 /plugins 面板 review & trust(信任前插件钩子不运行)',
+    'codex plugin marketplace add voidvec/drogon-skills → codex plugin add drogon@drogon-claude-plugin;装后在 /plugins 面板 review & trust(信任前插件钩子不运行)',
   cursor: '重启 Cursor 打开本项目即生效(.cursor/skills 自动发现;或用 .cursor-plugin/marketplace.json 原生安装)',
   copilot: '在 VS Code 打开本项目即生效(AGENTS.md + .agents/skills 自动发现)',
   agents: '任何读取 AGENTS.md / .agents/skills 的工具打开本项目即生效',

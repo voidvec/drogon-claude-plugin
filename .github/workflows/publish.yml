@@ -64,8 +64,8 @@ jobs:
           draft: false
           prerelease: false
           files: |
-            dist/drogon_claude_plugin-*.whl
-            dist/drogon_claude_plugin-*.tar.gz
+            dist/drogon_skills-*.whl
+            dist/drogon_skills-*.tar.gz
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2 (release/v1 HEAD @2026-09)

@@ -10,8 +10,9 @@ from .fs_ops import (
     _EXPECTED_HOOK_EVENTS,
     _EXPECTED_HOOK_FILES,
     _INSTALL_DIR,
+    _LEGACY_MANIFEST,
+    _MANIFEST,
     _MARKER_BEGIN,
-    _STAMP_V2,
     _STAMP_V3,
     _active_bundled_skill_count,
     _cleanup_empty_dirs,
@@ -129,14 +130,14 @@ def cmd_install(args) -> int:
                     renames.append((backup, root))
                 rollback_extra.append(str(root.relative_to(project)))
                 count = _copy_assets(src_root, root)
-                (root / _STAMP_V2).write_text(
+                (root / _MANIFEST).write_text(
                     json.dumps(
                         {
-                            "source": "pypi:drogon-claude-plugin",
+                            "source": "pypi:drogon-skills",
                             "cli_version": _version(),
                             "plugin_version": _plugin_version(root) or PLUGIN_VERSION,
                             "files": count,
-                            "hashes": _file_hashes(root, skip={_STAMP_V2}),
+                            "hashes": _file_hashes(root, skip={_MANIFEST}),
                         },
                         indent=2,
                     ),
@@ -249,10 +250,13 @@ def _host_artifact_ok(project: Path, conf: dict) -> bool:
 
 
 def _drift_problems(plugin_root: Path) -> list:
-    recorded = _read_json(plugin_root / _STAMP_V2).get("hashes")
+    recorded = _read_json(plugin_root / _MANIFEST).get("hashes")
+    if not isinstance(recorded, dict) or not recorded:
+        # 0.6.x 及更早 bundle 的清单为旧名,兼容读取;upgrade 重装 bundle 后即换成新名
+        recorded = _read_json(plugin_root / _LEGACY_MANIFEST).get("hashes")
     if not isinstance(recorded, dict) or not recorded:
         return []
-    current = _file_hashes(plugin_root, skip={_STAMP_V2})
+    current = _file_hashes(plugin_root, skip={_MANIFEST})
     problems = []
     missing = sorted(set(recorded) - set(current))
     modified = sorted(k for k in set(recorded) & set(current) if recorded[k] != current[k])
@@ -317,7 +321,7 @@ def cmd_verify(args) -> int:
             problems.append(f"宿主 {h} 已记录安装但产物不完整/不可用,可 upgrade")
 
     ordered_host_status = list(host_status.items())
-    print(f"📦 drogon-claude-plugin 校验 — {project}")
+    print(f"📦 drogon-skills 校验 — {project}")
     print(f"   bundle   : {layout or '未安装'}(版本 {manifest_ver})")
     for idx in range(0, len(ordered_host_status), 5):
         row = "  ".join(f"{h}{'✅' if ok else '—'}" for h, ok in ordered_host_status[idx:idx + 5])

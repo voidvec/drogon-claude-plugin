@@ -6,8 +6,8 @@
     "name": "voidvec"
   },
   "license": "MIT",
-  "repository": "https://github.com/voidvec/drogon-claude-plugin",
-  "homepage": "https://github.com/voidvec/drogon-claude-plugin#readme",
+  "repository": "https://github.com/voidvec/drogon-skills",
+  "homepage": "https://github.com/voidvec/drogon-skills#readme",
   "keywords": [
     "drogon",
     "cpp",

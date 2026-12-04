@@ -132,14 +132,14 @@ jobs:
           npm pack ./npm --pack-destination /tmp
           cd /tmp
           npm init -y >/dev/null
-          npm install /tmp/drogon-claude-plugin-*.tgz
+          npm install /tmp/drogon-skills-*.tgz
           mkdir -p /tmp/target_b
-          npx drogon-claude-plugin install --target /tmp/target_b
-          npx drogon-claude-plugin verify --target /tmp/target_b
+          npx drogon-skills install --target /tmp/target_b
+          npx drogon-skills verify --target /tmp/target_b
           test -f /tmp/target_b/.drogon-plugin/.claude-plugin/plugin.json
           test -d /tmp/target_b/.drogon-plugin/skills
-          npx drogon-claude-plugin upgrade --target /tmp/target_b
-          npx drogon-claude-plugin uninstall --target /tmp/target_b
+          npx drogon-skills upgrade --target /tmp/target_b
+          npx drogon-skills uninstall --target /tmp/target_b
           test ! -e /tmp/target_b/.drogon-plugin
           echo "npm smoke OK"
 

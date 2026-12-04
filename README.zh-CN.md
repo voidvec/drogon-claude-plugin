@@ -1,13 +1,13 @@
-# drogon-claude-plugin
+# drogon-skills
 
 > **Drogon C++ 后端开发 coding agent 插件** — 提供 AI 辅助开发规则与代码生成技能，让 AI 写出正确的异步代码，避开回调 / 事件循环等高频陷阱。支持 **Claude Code、ZCode、Codex、Cursor、VS Code (Copilot)、Gemini CLI、Qoder、CodeBuddy、Trae** 及任何读 **AGENTS.md** 的工具，**Windows / Linux / macOS** 全平台可用。
 
 [English](README.md) | **简体中文**
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/voidvec/drogon-claude-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/voidvec/drogon-claude-plugin/actions/workflows/ci.yml)
-[![PyPI version](https://img.shields.io/pypi/v/drogon-claude-plugin.svg)](https://pypi.org/project/drogon-claude-plugin/)
-[![npm version](https://img.shields.io/npm/v/drogon-claude-plugin.svg)](https://www.npmjs.com/package/drogon-claude-plugin)
+[![CI](https://github.com/voidvec/drogon-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/voidvec/drogon-skills/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/drogon-skills.svg)](https://pypi.org/project/drogon-skills/)
+[![npm version](https://img.shields.io/npm/v/drogon-skills.svg)](https://www.npmjs.com/package/drogon-skills)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2)](https://docs.anthropic.com/en/docs/claude-code/plugins)
 [![ZCode](https://img.shields.io/badge/ZCode-plugin-8A2BE2)](https://z.ai)
 
@@ -19,21 +19,21 @@
 
 | 宿主 | 安装 | 获得内容 |
 |------|------|---------|
-| **Claude Code** | `claude plugin marketplace add https://github.com/voidvec/drogon-claude-plugin` → `claude plugin install drogon` | 技能 + 规则注入 + PostToolUse 钩子 |
+| **Claude Code** | `claude plugin marketplace add https://github.com/voidvec/drogon-skills` → `claude plugin install drogon` | 技能 + 规则注入 + PostToolUse 钩子 |
 | **ZCode** | 在 ZCode 插件管理添加同一 marketplace → 安装 `drogon` | 与 Claude Code 一致 |
-| **Codex CLI** | `codex plugin marketplace add voidvec/drogon-claude-plugin` → `codex plugin add drogon@drogon-claude-plugin`;装后在 `/plugins` 面板 **review & trust**（信任前插件钩子不运行） | 技能 + AGENTS.md 规则 + 钩子 |
-| **Cursor** | 原生插件：经 `.cursor-plugin/marketplace.json` + `.cursor-plugin/plugin.json`（Customize → From GitHub Repository 一键安装）；或工作区级：`drogon-claude-plugin install --host cursor` → `.cursor/skills/` + `.cursor/rules/` | 技能 + 规则 |
-| **VS Code (Copilot)** | `drogon-claude-plugin install --host copilot` → `.agents/skills/` + `AGENTS.md` | 技能 + 规则 |
-| **Gemini CLI** | `gemini extensions install https://github.com/voidvec/drogon-claude-plugin` | 技能 + GEMINI.md 上下文 |
-| **Qoder** | 项目内 `drogon-claude-plugin install --host qoder` → `.qoder/skills/` + `AGENTS.md` | 技能 + 规则（技能目录待真机核验） |
-| **CodeBuddy** | `drogon-claude-plugin install --host codebuddy` → `.codebuddy/skills/` + `CODEBUDDY.md` | 技能 + 规则（技能目录待真机核验） |
-| **Trae** | `drogon-claude-plugin install`（落 `.trae/skills/` + `AGENTS.md`） | 技能 + 规则 |
-| **Antigravity (CLI & App)** | 原生插件：`agy plugin install ./drogon-claude-plugin`（经 `.antigravity-plugin/plugin.json` + `rules/AGENTS.md` + `hooks.json` 在 CLI 与 App 间自动同步）；或工作区级：`drogon-claude-plugin install --host antigravity` → `.agents/skills/` + `.agents/rules/drogon-plugin.md` | 技能 + 常驻规则 + PreToolUse 钩子 |
-| **Windsurf (Cascade)** | `drogon-claude-plugin install --host windsurf` → `.windsurf/skills/` + `.windsurf/rules/drogon-plugin.md` | 技能 + 常驻规则 |
-| **GitHub Copilot (Native `.github/`)** | `drogon-claude-plugin install --host copilot-github` → `.github/skills/` + `.github/instructions/drogon-plugin.instructions.md` | 技能 + 仓库指令 |
-| **Cline** | `drogon-claude-plugin install --host cline` → `.cline/skills/` + `.clinerules/drogon-plugin.md` | 技能 + 工作区规则 |
-| **OpenCode** | `drogon-claude-plugin install --host opencode` → `.opencode/skills/` + `AGENTS.md` | 技能 + AGENTS.md 规则 |
-| **AWS Kiro** | `drogon-claude-plugin install --host kiro` → `.kiro/skills/` + `.kiro/steering/drogon-plugin.md` | 技能 + Steering 规则 |
+| **Codex CLI** | `codex plugin marketplace add voidvec/drogon-skills` → `codex plugin add drogon@drogon-claude-plugin`;装后在 `/plugins` 面板 **review & trust**（信任前插件钩子不运行） | 技能 + AGENTS.md 规则 + 钩子 |
+| **Cursor** | 原生插件：经 `.cursor-plugin/marketplace.json` + `.cursor-plugin/plugin.json`（Customize → From GitHub Repository 一键安装）；或工作区级：`drogon-skills install --host cursor` → `.cursor/skills/` + `.cursor/rules/` | 技能 + 规则 |
+| **VS Code (Copilot)** | `drogon-skills install --host copilot` → `.agents/skills/` + `AGENTS.md` | 技能 + 规则 |
+| **Gemini CLI** | `gemini extensions install https://github.com/voidvec/drogon-skills` | 技能 + GEMINI.md 上下文 |
+| **Qoder** | 项目内 `drogon-skills install --host qoder` → `.qoder/skills/` + `AGENTS.md` | 技能 + 规则（技能目录待真机核验） |
+| **CodeBuddy** | `drogon-skills install --host codebuddy` → `.codebuddy/skills/` + `CODEBUDDY.md` | 技能 + 规则（技能目录待真机核验） |
+| **Trae** | `drogon-skills install`（落 `.trae/skills/` + `AGENTS.md`） | 技能 + 规则 |
+| **Antigravity (CLI & App)** | 原生插件：`agy plugin install ./drogon-skills`（经 `.antigravity-plugin/plugin.json` + `rules/AGENTS.md` + `hooks.json` 在 CLI 与 App 间自动同步）；或工作区级：`drogon-skills install --host antigravity` → `.agents/skills/` + `.agents/rules/drogon-plugin.md` | 技能 + 常驻规则 + PreToolUse 钩子 |
+| **Windsurf (Cascade)** | `drogon-skills install --host windsurf` → `.windsurf/skills/` + `.windsurf/rules/drogon-plugin.md` | 技能 + 常驻规则 |
+| **GitHub Copilot (Native `.github/`)** | `drogon-skills install --host copilot-github` → `.github/skills/` + `.github/instructions/drogon-plugin.instructions.md` | 技能 + 仓库指令 |
+| **Cline** | `drogon-skills install --host cline` → `.cline/skills/` + `.clinerules/drogon-plugin.md` | 技能 + 工作区规则 |
+| **OpenCode** | `drogon-skills install --host opencode` → `.opencode/skills/` + `AGENTS.md` | 技能 + AGENTS.md 规则 |
+| **AWS Kiro** | `drogon-skills install --host kiro` → `.kiro/skills/` + `.kiro/steering/drogon-plugin.md` | 技能 + Steering 规则 |
 
 维护分层：**一级维护**（持续跟进规范变化）— Claude Code、ZCode、Codex、Cursor、VS Code + `.agents` 兜底；**尽力维护** — Gemini CLI、Qoder、CodeBuddy、Trae。
 
@@ -43,13 +43,13 @@ npm 与 PyPI 两包**内置同一份插件资产**。多宿主安装（`--host`�
 
 ```bash
 # npm — Claude Code / ZCode bundle 安装
-npx drogon-claude-plugin install
+npx drogon-skills install
 
 # PyPI — 多宿主安装器（参考实现）
-pipx install drogon-claude-plugin
-drogon-claude-plugin install                 # 全部宿主（含互斥规则）
-drogon-claude-plugin install --host cursor   # 单宿主
-drogon-claude-plugin install --host copilot  # 显式落 .agents/skills
+pipx install drogon-skills
+drogon-skills install                 # 全部宿主（含互斥规则）
+drogon-skills install --host cursor   # 单宿主
+drogon-skills install --host copilot  # 显式落 .agents/skills
 ```
 
 > **项目自有文件绝不被触碰**：`AGENTS.md` / `GEMINI.md` / `CODEBUDDY.md` 已存在时默认跳过并打印合并指引；`--force-agents` 才追加 `<!-- drogon-plugin begin/end -->` 标记段，卸载只删标记段。
@@ -57,32 +57,32 @@ drogon-claude-plugin install --host copilot  # 显式落 .agents/skills
 ### 方式 C：从源码安装
 
 ```bash
-git clone https://github.com/voidvec/drogon-claude-plugin
+git clone https://github.com/voidvec/drogon-skills
 cd <你的 drogon 项目>
-claude plugin install ../drogon-claude-plugin --scope project
+claude plugin install ../drogon-skills --scope project
 ```
 
 ### 验证安装
 
 ```bash
 claude plugin details drogon        # Claude Code
-drogon-claude-plugin verify         # CLI 安装器（任意宿主皆可校验）
+drogon-skills verify         # CLI 安装器（任意宿主皆可校验）
 ```
 
 应看到 **22 个技能**与 **2 个钩子**（SessionStart + PostToolUse）。
 
 ## CLI 安装器
 
-`drogon-claude-plugin` 同时发布于 [npm](https://www.npmjs.com/package/drogon-claude-plugin) 与 [PyPI](https://pypi.org/project/drogon-claude-plugin/)，两包内容一致：
+`drogon-skills` 同时发布于 [npm](https://www.npmjs.com/package/drogon-skills) 与 [PyPI](https://pypi.org/project/drogon-skills/)，两包内容一致：
 
 | 命令 | 作用 |
 |------|------|
-| `drogon-claude-plugin install [--host LIST] [--force-agents]` | 按宿主落产物：Claude/ZCode 走 bundle，Cursor 落 `.cursor/skills`+规则，Codex/Gemini 落指令文件，Qoder 落 `.qoder/skills` + `AGENTS.md`，CodeBuddy 落 `.codebuddy/skills` + `CODEBUDDY.md`，Trae 落 `.trae/skills` + `AGENTS.md`；`all` 遵循互斥规则（不重复落 `.agents/skills`） |
-| `drogon-claude-plugin scan [--format json] [--strict] [路径...]` | 无钩子宿主 / CI 的违规扫描（`--strict` 发现违规退出码 1）；路径限定在项目内 |
-| `drogon-claude-plugin hosts` | 列出支持的宿主与接入方式 |
-| `drogon-claude-plugin verify [--target DIR]` | 校验已安装结构并逐宿主报告状态 |
-| `drogon-claude-plugin upgrade [--target DIR]` | 幂等重装到随包版本（标记段刷新） |
-| `drogon-claude-plugin uninstall [--host LIST]` | 移除插件产物——逐项归属校验；项目自有指令文件只删我们的标记段 |
+| `drogon-skills install [--host LIST] [--force-agents]` | 按宿主落产物：Claude/ZCode 走 bundle，Cursor 落 `.cursor/skills`+规则，Codex/Gemini 落指令文件，Qoder 落 `.qoder/skills` + `AGENTS.md`，CodeBuddy 落 `.codebuddy/skills` + `CODEBUDDY.md`，Trae 落 `.trae/skills` + `AGENTS.md`；`all` 遵循互斥规则（不重复落 `.agents/skills`） |
+| `drogon-skills scan [--format json] [--strict] [路径...]` | 无钩子宿主 / CI 的违规扫描（`--strict` 发现违规退出码 1）；路径限定在项目内 |
+| `drogon-skills hosts` | 列出支持的宿主与接入方式 |
+| `drogon-skills verify [--target DIR]` | 校验已安装结构并逐宿主报告状态 |
+| `drogon-skills upgrade [--target DIR]` | 幂等重装到随包版本（标记段刷新） |
+| `drogon-skills uninstall [--host LIST]` | 移除插件产物——逐项归属校验；项目自有指令文件只删我们的标记段 |
 
 ## 插件构成
 

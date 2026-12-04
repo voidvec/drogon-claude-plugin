@@ -23,7 +23,7 @@
   convention).
 - [ ] I bumped the version in all three places if this is a release-ready
   change: `plugin.json` / `src/drogon_plugin/__init__.py` / `npm/package.json`.
-- [ ] `drogon-claude-plugin verify` passes locally (or CI green).
+- [ ] `drogon-skills verify` passes locally (or CI green).
 
 ## Test plan
 

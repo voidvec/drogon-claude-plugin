@@ -16,10 +16,10 @@ from pathlib import Path
 
 
 def run(cli_args):
-    """以参数列表运行 drogon-claude-plugin（shell=False，无拼接）。"""
-    print(f"$ drogon-claude-plugin {' '.join(cli_args)}")
+    """以参数列表运行 drogon-skills（shell=False，无拼接）。"""
+    print(f"$ drogon-skills {' '.join(cli_args)}")
     r = subprocess.run(
-        ["drogon-claude-plugin", *cli_args],
+        ["drogon-skills", *cli_args],
         capture_output=True,
         text=True,
         encoding="utf-8",

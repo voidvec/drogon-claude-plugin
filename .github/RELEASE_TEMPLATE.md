@@ -1,4 +1,4 @@
-# Release — drogon-claude-plugin
+# Release — drogon-skills
 
 ## What's new
 
@@ -13,30 +13,30 @@
 
 ## Assets
 
-### PyPI — `drogon-claude-plugin`
+### PyPI — `drogon-skills`
 
 ```bash
-pipx install drogon-claude-plugin   # 或 pip install
-drogon-claude-plugin install
+pipx install drogon-skills   # 或 pip install
+drogon-skills install
 ```
 
 依赖内置资产（22 个技能 + 2 hooks + CLAUDE.md）。
 
-### npm — `drogon-claude-plugin`
+### npm — `drogon-skills`
 
 ```bash
-npx drogon-claude-plugin install
-# 或全局: npm i -g drogon-claude-plugin && drogon-claude-plugin install
+npx drogon-skills install
+# 或全局: npm i -g drogon-skills && drogon-skills install
 ```
 
 ### Claude Code marketplace
 
 ```bash
-claude plugin marketplace add https://github.com/voidvec/drogon-claude-plugin
+claude plugin marketplace add https://github.com/voidvec/drogon-skills
 claude plugin install drogon
 ```
 
 ## Checksums
 
-- `dist/drogon_claude_plugin-*.whl` / `.tar.gz`（本 Release 附件）
+- `dist/drogon_skills-*.whl` / `.tar.gz`（本 Release 附件）
 - npm tarball 请见 npmjs.com 的 integrity 字段

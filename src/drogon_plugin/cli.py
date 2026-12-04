@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""drogon-claude-plugin — 多宿主 CLI 入口(PyPI 参考实现)。
+"""drogon-skills — 多宿主 CLI 入口(PyPI 参考实现)。
 
 模块化结构:
   · hosts.py     — 宿主注册表、互斥规则、官方规则模板渲染与启用指引
@@ -46,13 +46,13 @@ def cmd_version(args) -> int:
         from . import PLUGIN_VERSION
     except ImportError:
         PLUGIN_VERSION = "?"
-    print(f"drogon-claude-plugin (pypi) v{_version()} | 内置插件 v{PLUGIN_VERSION}")
+    print(f"drogon-skills (pypi) v{_version()} | 内置插件 v{PLUGIN_VERSION}")
     return 0
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="drogon-claude-plugin",
+        prog="drogon-skills",
         description="Drogon C++ 多宿主编程 Agent 插件安装器(支持 Antigravity / Claude Code / Codex / Cursor / Windsurf / Copilot / Cline / OpenCode / Kiro / Gemini 等)。",
     )
     sub = parser.add_subparsers(dest="command", required=True)

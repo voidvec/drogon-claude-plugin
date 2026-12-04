@@ -13,7 +13,8 @@ from .hosts import HOSTS, _OUR_DIR_CANDIDATES
 _ASSETS_PREFIX = "drogon_plugin_assets"
 _INSTALL_DIR = ".drogon-plugin"
 _LEGACY_STAMP = ".drogon-claude-plugin-installed.json"
-_STAMP_V2 = ".drogon-claude-plugin-v2.json"
+_MANIFEST = ".drogon-plugin-manifest.json"
+_LEGACY_MANIFEST = ".drogon-claude-plugin-v2.json"
 _STAMP_V3 = ".drogon-plugin-install.json"
 
 _CLAUDE_MD_MARKER = "# Drogon 后端开发规则"
@@ -47,7 +48,7 @@ def _version() -> str:
         try:
             from importlib.metadata import version
 
-            _PKG_VERSION = version("drogon-claude-plugin")
+            _PKG_VERSION = version("drogon-skills")
         except Exception:
             _PKG_VERSION = "dev"
     return _PKG_VERSION

@@ -68,6 +68,6 @@ Drogon 跑在 trantor 的事件循环上；配置项 `number_of_threads` 决定�
 
 ## 安装 / 升级
 
-- **Claude Code**：`claude plugin marketplace add https://github.com/voidvec/drogon-claude-plugin` → `claude plugin install drogon` → 升级 `claude plugin update drogon`。
+- **Claude Code**：`claude plugin marketplace add https://github.com/voidvec/drogon-skills` → `claude plugin install drogon` → 升级 `claude plugin update drogon`。
 - **ZCode**：在插件管理中添加同一 marketplace（GitHub 源）后安装 `drogon`。
-- **CLI 安装器**（PyPI 主维护 / npm 兼容，`drogon-claude-plugin` 命令）：`install` / `verify` / `upgrade` / `uninstall`，资产装入项目 `.drogon-plugin/`，不触碰项目自有文件。
+- **CLI 安装器**（PyPI 主维护 / npm 兼容，`drogon-skills` 命令）：`install` / `verify` / `upgrade` / `uninstall`，资产装入项目 `.drogon-plugin/`，不触碰项目自有文件。

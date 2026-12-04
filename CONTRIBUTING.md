@@ -1,6 +1,6 @@
 # 贡献指南
 
-感谢你对 drogon-claude-plugin 的关注！
+感谢你对 drogon-skills 的关注！
 
 ## 项目结构
 
@@ -73,4 +73,4 @@ node scripts/sync-assets.mjs --check            # npm 侧一致性
 node npm/bin/cli.js --capabilities              # CLI 能力声明（受门禁比对）
 ```
 
-`drogon-claude-plugin verify --target <项目>` 可校验已安装产物的结构、版本与**资产漂移**（被改动/缺失/多余）。
+`drogon-skills verify --target <项目>` 可校验已安装产物的结构、版本与**资产漂移**（被改动/缺失/多余）。

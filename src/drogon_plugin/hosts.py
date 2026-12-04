@@ -1,6 +1,6 @@
 """宿主注册表、互斥集合、规则模板渲染与安装指引。"""
 
-_REPO_URL = "https://github.com/voidvec/drogon-claude-plugin"
+_REPO_URL = "https://github.com/voidvec/drogon-skills"
 
 # 指令文件 = 用户可能自有的项目级文件(三态保护);规则文件 = ours-by-name
 HOSTS = {
@@ -103,7 +103,7 @@ _HOST_HINTS = {
     "claude": "claude plugin install .drogon-plugin --scope project(已用 marketplace 则 update drogon)",
     "zcode": f"ZCode 插件管理 → 添加 marketplace {_REPO_URL} → 安装 drogon",
     "codex": (
-        "codex plugin marketplace add voidvec/drogon-claude-plugin → "
+        "codex plugin marketplace add voidvec/drogon-skills → "
         "codex plugin add drogon@drogon-claude-plugin;"
         "装后在 /plugins 面板 review & trust(信任前插件钩子不运行)"
     ),

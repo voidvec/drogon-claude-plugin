@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * drogon-claude-plugin — 多宿主 CLI 入口 (npm 发行版，与 PyPI 模块化架构对齐)。
+ * drogon-skills — 多宿主 CLI 入口 (npm 发行版，与 PyPI 模块化架构对齐)。
  *
  * 模块化结构:
  *   · lib/hosts.mjs     — 宿主注册表、互斥规则、官方规则模板渲染与启用指引
@@ -21,16 +21,16 @@ const PKG = require('../package.json')
 const COMMANDS = ['install', 'verify', 'upgrade', 'uninstall', 'scan', 'hosts', 'version']
 
 function printUsage() {
-  console.log(`drogon-claude-plugin (npm) v${PKG.version}
+  console.log(`drogon-skills (npm) v${PKG.version}
 
 用法:
-  drogon-claude-plugin install   [--target DIR] [--host LIST] [--force-agents]
-  drogon-claude-plugin verify    [--target DIR]
-  drogon-claude-plugin upgrade   [--target DIR] [--host LIST] [--force-agents]
-  drogon-claude-plugin uninstall [--target DIR] [--host LIST]
-  drogon-claude-plugin scan      [--target DIR] [--format human|json] [--strict] [PATH...]
-  drogon-claude-plugin hosts
-  drogon-claude-plugin version`)
+  drogon-skills install   [--target DIR] [--host LIST] [--force-agents]
+  drogon-skills verify    [--target DIR]
+  drogon-skills upgrade   [--target DIR] [--host LIST] [--force-agents]
+  drogon-skills uninstall [--target DIR] [--host LIST]
+  drogon-skills scan      [--target DIR] [--format human|json] [--strict] [PATH...]
+  drogon-skills hosts
+  drogon-skills version`)
 }
 
 function parseArgv(argv) {
@@ -123,7 +123,7 @@ function cmdHosts() {
 }
 
 function cmdVersion() {
-  console.log(`drogon-claude-plugin (npm) v${PKG.version} | 内置插件 v${PKG.version}`)
+  console.log(`drogon-skills (npm) v${PKG.version} | 内置插件 v${PKG.version}`)
   return 0
 }
 

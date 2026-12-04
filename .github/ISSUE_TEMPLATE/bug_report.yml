@@ -31,7 +31,7 @@ body:
       description: |
         Paste the versions you are using.
         - `claude --version`
-        - `drogon-claude-plugin version`
+        - `drogon-skills version`
         - OS / Python / Node versions
       placeholder: |
         claude 2.1.x / macOS 14.5 / Python 3.12
@@ -60,4 +60,4 @@ body:
       required: true
   - type: markdown
     markdown: |
-      Before submitting, check that no similar issue already exists: [open issues](https://github.com/voidvec/drogon-claude-plugin/issues).
+      Before submitting, check that no similar issue already exists: [open issues](https://github.com/voidvec/drogon-skills/issues).

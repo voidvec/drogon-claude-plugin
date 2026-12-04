@@ -12,7 +12,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export const INSTALL_DIR = '.drogon-plugin'
 export const LEGACY_STAMP = '.drogon-claude-plugin-installed.json'
-export const STAMP_V2 = '.drogon-claude-plugin-v2.json'
+export const MANIFEST = '.drogon-plugin-manifest.json'
+export const LEGACY_MANIFEST = '.drogon-claude-plugin-v2.json'
 export const STAMP_V3 = '.drogon-plugin-install.json'
 
 export const CLAUDE_MD_MARKER = '# Drogon 后端开发规则'

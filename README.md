@@ -1,13 +1,13 @@
-# drogon-claude-plugin
+# drogon-skills
 
 > **Coding-agent plugin for Drogon C++ backend development** — AI-assisted development rules and code-generation skills that keep the assistant writing *correct* asynchronous code, avoiding classic callback / event-loop pitfalls. Works with **Claude Code, ZCode, Codex, Cursor, VS Code (Copilot), Gemini CLI, Qoder, CodeBuddy, Trae** and any **AGENTS.md**-compatible agent on **Windows / Linux / macOS**.
 
 **English** | [简体中文](README.zh-CN.md)
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/voidvec/drogon-claude-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/voidvec/drogon-claude-plugin/actions/workflows/ci.yml)
-[![PyPI version](https://img.shields.io/pypi/v/drogon-claude-plugin.svg)](https://pypi.org/project/drogon-claude-plugin/)
-[![npm version](https://img.shields.io/npm/v/drogon-claude-plugin.svg)](https://www.npmjs.com/package/drogon-claude-plugin)
+[![CI](https://github.com/voidvec/drogon-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/voidvec/drogon-skills/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/drogon-skills.svg)](https://pypi.org/project/drogon-skills/)
+[![npm version](https://img.shields.io/npm/v/drogon-skills.svg)](https://www.npmjs.com/package/drogon-skills)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2)](https://docs.anthropic.com/en/docs/claude-code/plugins)
 [![ZCode](https://img.shields.io/badge/ZCode-plugin-8A2BE2)](https://z.ai)
 
@@ -19,37 +19,37 @@ A [Claude Code](https://docs.anthropic.com/en/docs/claude-code/plugins) / [ZCode
 
 | Host | Install | What you get |
 |------|---------|--------------|
-| **Claude Code** | `claude plugin marketplace add https://github.com/voidvec/drogon-claude-plugin` → `claude plugin install drogon` | skills + rules injection + PostToolUse hook |
+| **Claude Code** | `claude plugin marketplace add https://github.com/voidvec/drogon-skills` → `claude plugin install drogon` | skills + rules injection + PostToolUse hook |
 | **ZCode** | Add the same marketplace in ZCode's plugin manager → install `drogon` | same as Claude Code |
-| **Codex CLI** | `codex plugin marketplace add voidvec/drogon-claude-plugin` → `codex plugin add drogon@drogon-claude-plugin`; then **review & trust** in the `/plugins` panel (plugin hooks don't run until trusted) | skills + AGENTS.md rules + hooks |
-| **Cursor** | Native plugin via `.cursor-plugin/marketplace.json` + `.cursor-plugin/plugin.json` (From GitHub Repository in Customize); or workspace: `drogon-claude-plugin install --host cursor` → `.cursor/skills/` + `.cursor/rules/` | skills + rules |
-| **VS Code (Copilot)** | `drogon-claude-plugin install --host copilot` → `.agents/skills/` + `AGENTS.md` | skills + rules |
-| **Gemini CLI** | `gemini extensions install https://github.com/voidvec/drogon-claude-plugin` | skills + GEMINI.md context |
-| **Qoder** | `drogon-claude-plugin install --host qoder` → `.qoder/skills/` + `AGENTS.md` | skills + rules (skill dir pending on-device verification) |
-| **CodeBuddy** | `drogon-claude-plugin install --host codebuddy` → `.codebuddy/skills/` + `CODEBUDDY.md` | skills + rules (skill dir pending on-device verification) |
-| **Trae** | `drogon-claude-plugin install` (drops `.trae/skills/` + `AGENTS.md`) | skills + rules |
-| **Antigravity (CLI & App)** | Native plugin: `agy plugin install ./drogon-claude-plugin` (syncs CLI & App via `.antigravity-plugin/plugin.json` + `rules/AGENTS.md` + `hooks.json`); or workspace: `drogon-claude-plugin install --host antigravity` → `.agents/skills/` + `.agents/rules/drogon-plugin.md` | skills + always-on rules + PreToolUse hook |
-| **Windsurf (Cascade)** | `drogon-claude-plugin install --host windsurf` → `.windsurf/skills/` + `.windsurf/rules/drogon-plugin.md` | skills + always-on rules |
-| **GitHub Copilot (Native `.github/`)** | `drogon-claude-plugin install --host copilot-github` → `.github/skills/` + `.github/instructions/drogon-plugin.instructions.md` | skills + path-scoped instructions |
-| **Cline** | `drogon-claude-plugin install --host cline` → `.cline/skills/` + `.clinerules/drogon-plugin.md` | skills + workspace rules |
-| **OpenCode** | `drogon-claude-plugin install --host opencode` → `.opencode/skills/` + `AGENTS.md` | skills + AGENTS.md rules |
-| **AWS Kiro** | `drogon-claude-plugin install --host kiro` → `.kiro/skills/` + `.kiro/steering/drogon-plugin.md` | skills + steering rules |
+| **Codex CLI** | `codex plugin marketplace add voidvec/drogon-skills` → `codex plugin add drogon@drogon-claude-plugin`; then **review & trust** in the `/plugins` panel (plugin hooks don't run until trusted) | skills + AGENTS.md rules + hooks |
+| **Cursor** | Native plugin via `.cursor-plugin/marketplace.json` + `.cursor-plugin/plugin.json` (From GitHub Repository in Customize); or workspace: `drogon-skills install --host cursor` → `.cursor/skills/` + `.cursor/rules/` | skills + rules |
+| **VS Code (Copilot)** | `drogon-skills install --host copilot` → `.agents/skills/` + `AGENTS.md` | skills + rules |
+| **Gemini CLI** | `gemini extensions install https://github.com/voidvec/drogon-skills` | skills + GEMINI.md context |
+| **Qoder** | `drogon-skills install --host qoder` → `.qoder/skills/` + `AGENTS.md` | skills + rules (skill dir pending on-device verification) |
+| **CodeBuddy** | `drogon-skills install --host codebuddy` → `.codebuddy/skills/` + `CODEBUDDY.md` | skills + rules (skill dir pending on-device verification) |
+| **Trae** | `drogon-skills install` (drops `.trae/skills/` + `AGENTS.md`) | skills + rules |
+| **Antigravity (CLI & App)** | Native plugin: `agy plugin install ./drogon-skills` (syncs CLI & App via `.antigravity-plugin/plugin.json` + `rules/AGENTS.md` + `hooks.json`); or workspace: `drogon-skills install --host antigravity` → `.agents/skills/` + `.agents/rules/drogon-plugin.md` | skills + always-on rules + PreToolUse hook |
+| **Windsurf (Cascade)** | `drogon-skills install --host windsurf` → `.windsurf/skills/` + `.windsurf/rules/drogon-plugin.md` | skills + always-on rules |
+| **GitHub Copilot (Native `.github/`)** | `drogon-skills install --host copilot-github` → `.github/skills/` + `.github/instructions/drogon-plugin.instructions.md` | skills + path-scoped instructions |
+| **Cline** | `drogon-skills install --host cline` → `.cline/skills/` + `.clinerules/drogon-plugin.md` | skills + workspace rules |
+| **OpenCode** | `drogon-skills install --host opencode` → `.opencode/skills/` + `AGENTS.md` | skills + AGENTS.md rules |
+| **AWS Kiro** | `drogon-skills install --host kiro` → `.kiro/skills/` + `.kiro/steering/drogon-plugin.md` | skills + steering rules |
 
 Maintenance tiers: **Tier 1** (actively maintained) — Claude Code, ZCode, Codex, Cursor, VS Code + `.agents` fallback. **Best effort** — Gemini CLI, Qoder, CodeBuddy, Trae.
 
 ### Option B: npm / PyPI (CLI installer)
 
-The npm and PyPI packages **bundle the exact same plugin assets** and expose a single `drogon-claude-plugin` command. Multi-host installation (`--host`, `scan`, instruction-file protection) is implemented in the **PyPI CLI (reference implementation)**; the npm CLI installs the Claude/ZCode bundle (`.drogon-plugin/`).
+The npm and PyPI packages **bundle the exact same plugin assets** and expose a single `drogon-skills` command. Multi-host installation (`--host`, `scan`, instruction-file protection) is implemented in the **PyPI CLI (reference implementation)**; the npm CLI installs the Claude/ZCode bundle (`.drogon-plugin/`).
 
 ```bash
 # npm — bundle install for Claude Code / ZCode
-npx drogon-claude-plugin install
+npx drogon-skills install
 
 # PyPI — multi-host installer (reference implementation)
-pipx install drogon-claude-plugin
-drogon-claude-plugin install                 # all hosts (mutual-exclusion aware)
-drogon-claude-plugin install --host cursor   # one host
-drogon-claude-plugin install --host copilot  # opt-in .agents/skills
+pipx install drogon-skills
+drogon-skills install                 # all hosts (mutual-exclusion aware)
+drogon-skills install --host cursor   # one host
+drogon-skills install --host copilot  # opt-in .agents/skills
 ```
 
 > **Your own files are never touched**: if `AGENTS.md` / `GEMINI.md` / `CODEBUDDY.md` already exists, the CLI skips it and prints merge guidance; with `--force-agents` it appends a `<!-- drogon-plugin begin/end -->` marker section, and uninstall removes only that section.
@@ -57,32 +57,32 @@ drogon-claude-plugin install --host copilot  # opt-in .agents/skills
 ### Option C: Install from source
 
 ```bash
-git clone https://github.com/voidvec/drogon-claude-plugin
+git clone https://github.com/voidvec/drogon-skills
 cd <your drogon project>
-claude plugin install ../drogon-claude-plugin --scope project
+claude plugin install ../drogon-skills --scope project
 ```
 
 ### Verify the installation
 
 ```bash
 claude plugin details drogon        # Claude Code
-drogon-claude-plugin verify         # CLI installer (works for any host)
+drogon-skills verify         # CLI installer (works for any host)
 ```
 
 You should see **22 skills** and **2 hooks** (SessionStart + PostToolUse).
 
 ## The CLI installer
 
-`drogon-claude-plugin` is published on both [npm](https://www.npmjs.com/package/drogon-claude-plugin) and [PyPI](https://pypi.org/project/drogon-claude-plugin/). Both packages ship the same plugin assets and provide the same command-line interface:
+`drogon-skills` is published on both [npm](https://www.npmjs.com/package/drogon-skills) and [PyPI](https://pypi.org/project/drogon-skills/). Both packages ship the same plugin assets and provide the same command-line interface:
 
 | Command | What it does |
 |---------|--------------|
-| `drogon-claude-plugin install [--host LIST] [--force-agents]` | Installs per host: bundle for Claude/ZCode, `.cursor/skills` + rules for Cursor, instruction files for Codex/Gemini, `.qoder/skills` + `AGENTS.md` for Qoder, `.codebuddy/skills` + `CODEBUDDY.md` for CodeBuddy, `.trae/skills` + `AGENTS.md` for Trae; `all` respects mutual exclusion (no `.agents/skills` duplication) |
-| `drogon-claude-plugin scan [--format json] [--strict] [PATH...]` | Violation scan for hosts without hooks and for CI (exit 1 with `--strict`); paths are boundary-checked to stay inside the project |
-| `drogon-claude-plugin hosts` | Lists supported hosts and their install kind |
-| `drogon-claude-plugin verify [--target DIR]` | Validates the installed structure and reports per-host status |
-| `drogon-claude-plugin upgrade [--target DIR]` | Idempotent reinstall to the bundled version (marker sections refreshed) |
-| `drogon-claude-plugin uninstall [--host LIST]` | Removes plugin artifacts — ownership-checked; your own instruction files keep everything except our marker section |
+| `drogon-skills install [--host LIST] [--force-agents]` | Installs per host: bundle for Claude/ZCode, `.cursor/skills` + rules for Cursor, instruction files for Codex/Gemini, `.qoder/skills` + `AGENTS.md` for Qoder, `.codebuddy/skills` + `CODEBUDDY.md` for CodeBuddy, `.trae/skills` + `AGENTS.md` for Trae; `all` respects mutual exclusion (no `.agents/skills` duplication) |
+| `drogon-skills scan [--format json] [--strict] [PATH...]` | Violation scan for hosts without hooks and for CI (exit 1 with `--strict`); paths are boundary-checked to stay inside the project |
+| `drogon-skills hosts` | Lists supported hosts and their install kind |
+| `drogon-skills verify [--target DIR]` | Validates the installed structure and reports per-host status |
+| `drogon-skills upgrade [--target DIR]` | Idempotent reinstall to the bundled version (marker sections refreshed) |
+| `drogon-skills uninstall [--host LIST]` | Removes plugin artifacts — ownership-checked; your own instruction files keep everything except our marker section |
 
 ## What's inside
 

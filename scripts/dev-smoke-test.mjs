@@ -24,11 +24,11 @@ const EXE = path.resolve(
   process.cwd(),
   'node_modules',
   '.bin',
-  process.platform === 'win32' ? 'drogon-claude-plugin.cmd' : 'drogon-claude-plugin'
+  process.platform === 'win32' ? 'drogon-skills.cmd' : 'drogon-skills'
 )
 
 function run(args, opts = {}) {
-  const bin = fs.existsSync(EXE) ? EXE : 'drogon-claude-plugin'
+  const bin = fs.existsSync(EXE) ? EXE : 'drogon-skills'
   const r = (() => {
     try {
       return execFileSync(bin, args, {

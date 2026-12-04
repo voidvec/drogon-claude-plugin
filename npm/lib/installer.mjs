@@ -7,8 +7,9 @@ import {
   EXPECTED_HOOK_EVENTS,
   EXPECTED_HOOK_FILES,
   INSTALL_DIR,
+  LEGACY_MANIFEST,
+  MANIFEST,
   MARKER_BEGIN,
-  STAMP_V2,
   STAMP_V3,
   asPosix,
   bundledSkillCount,
@@ -107,13 +108,13 @@ export function cmdInstall(args, pkgVersion) {
         rollbackExtra.push(INSTALL_DIR)
         const count = copyAssets(srcRoot, root)
         const stampV2 = {
-          source: 'npm:drogon-claude-plugin',
+          source: 'npm:drogon-skills',
           cli_version: pkgVersion,
           plugin_version: pluginVersion(root) || pkgVersion,
           files: count,
-          hashes: fileHashes(root, new Set([STAMP_V2])),
+          hashes: fileHashes(root, new Set([MANIFEST])),
         }
-        fs.writeFileSync(path.join(root, STAMP_V2), JSON.stringify(stampV2, null, 2), 'utf-8')
+        fs.writeFileSync(path.join(root, MANIFEST), JSON.stringify(stampV2, null, 2), 'utf-8')
         installedHosts.push('claude', 'zcode')
         continue
       }
@@ -223,9 +224,13 @@ export function hostArtifactOk(project, conf) {
 }
 
 function driftProblems(pluginRoot) {
-  const recorded = readJson(path.join(pluginRoot, STAMP_V2)).hashes
+  let recorded = readJson(path.join(pluginRoot, MANIFEST)).hashes
+  if (!recorded || typeof recorded !== 'object' || Object.keys(recorded).length === 0) {
+    // 0.6.x 及更早 bundle 的清单为旧名,兼容读取;upgrade 重装 bundle 后即换成新名
+    recorded = readJson(path.join(pluginRoot, LEGACY_MANIFEST)).hashes
+  }
   if (!recorded || typeof recorded !== 'object' || Object.keys(recorded).length === 0) return []
-  const current = fileHashes(pluginRoot, new Set([STAMP_V2]))
+  const current = fileHashes(pluginRoot, new Set([MANIFEST]))
   const problems = []
   const missing = Object.keys(recorded).filter((k) => !(k in current)).sort()
   const modified = Object.keys(recorded).filter((k) => k in current && recorded[k] !== current[k]).sort()
@@ -297,7 +302,7 @@ export function cmdVerify(args) {
   }
 
   const entries = Object.entries(hostStatus)
-  console.log(`📦 drogon-claude-plugin 校验 — ${project}`)
+  console.log(`📦 drogon-skills 校验 — ${project}`)
   console.log(`   bundle   : ${layout || '未安装'}(版本 ${manifestVer})`)
   for (let i = 0; i < entries.length; i += 5) {
     const row = entries

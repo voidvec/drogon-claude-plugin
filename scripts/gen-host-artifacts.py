@@ -31,7 +31,7 @@ REPO = Path(__file__).resolve().parent.parent
 VERSION_FILE = REPO / "VERSION"
 RULES_SOURCE = REPO / "docs" / "RULES.source.md"
 
-REPO_URL = "https://github.com/voidvec/drogon-claude-plugin"
+REPO_URL = "https://github.com/voidvec/drogon-skills"
 DESCRIPTION = (
     "Drogon C++ 后端开发规则与技能: 基于 Drogon 框架编写正确的异步代码, "
     "避开回调/事件循环等高频陷阱。适用于 Claude Code、ZCode、Codex、Cursor、"
@@ -45,7 +45,7 @@ DESCRIPTION_EN = (
 KEYWORDS = ["drogon", "cpp", "c++", "web-framework", "async", "http-server", "orm", "backend"]
 
 GENERATED_HEADER_NOTE = (
-    "> 本文件由 drogon-claude-plugin v{v} 自动生成,请勿手改(源:CLAUDE.md;"
+    "> 本文件由 drogon-skills v{v} 自动生成,请勿手改(源:CLAUDE.md;"
     "重新生成:python scripts/gen-host-artifacts.py)。适用于任何读取 AGENTS.md "
     "的 coding agent。"
 )
@@ -91,9 +91,9 @@ def build_agents_md(claude_md: str, version: str) -> str:
 
 CLAUDE_INSTALL_FOOTER = """## 安装 / 升级
 
-- **Claude Code**：`claude plugin marketplace add https://github.com/voidvec/drogon-claude-plugin` → `claude plugin install drogon` → 升级 `claude plugin update drogon`。
+- **Claude Code**：`claude plugin marketplace add https://github.com/voidvec/drogon-skills` → `claude plugin install drogon` → 升级 `claude plugin update drogon`。
 - **ZCode**：在插件管理中添加同一 marketplace（GitHub 源）后安装 `drogon`。
-- **CLI 安装器**（PyPI 主维护 / npm 兼容，`drogon-claude-plugin` 命令）：`install` / `verify` / `upgrade` / `uninstall`，资产装入项目 `.drogon-plugin/`，不触碰项目自有文件。
+- **CLI 安装器**（PyPI 主维护 / npm 兼容，`drogon-skills` 命令）：`install` / `verify` / `upgrade` / `uninstall`，资产装入项目 `.drogon-plugin/`，不触碰项目自有文件。
 """
 
 

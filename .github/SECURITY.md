@@ -8,7 +8,7 @@ discussion — some vulnerabilities are easier to exploit once they are known.
 Instead, contact the maintainers privately:
 
 - **GitHub advisory**: use the
-  [Report a vulnerability](https://github.com/voidvec/drogon-claude-plugin/security/advisories/new)
+  [Report a vulnerability](https://github.com/voidvec/drogon-skills/security/advisories/new)
   form on the repository, or
 - **Email**: `luca@c0ding.cc`
 

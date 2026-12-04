@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Antigravity native PreToolUse hook for drogon-claude-plugin.
+"""Antigravity native PreToolUse hook for drogon-skills.
 
 Reads Antigravity's camelCase JSON hook payload on stdin for write_file/edit_file,
 reuses hooks/posttooluse.py's rule engine to detect Drogon API violations, and
