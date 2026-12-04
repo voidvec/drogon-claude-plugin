@@ -13,6 +13,7 @@
 - **bundle 完整性清单改名**：`.drogon-plugin/` 内 `.drogon-claude-plugin-v2.json` → `.drogon-plugin-manifest.json`；`verify` 对旧清单兼容读取（新名优先、旧名兜底），`upgrade` 重装后即换新名，老安装无需任何手工迁移。
 - **保持不变**：插件 id `drogon`（`claude plugin install drogon`）、marketplace 名 `drogon-claude-plugin`（Codex 安装命令 `codex plugin add drogon@drogon-claude-plugin` 依赖它）、模块名 `drogon_plugin`、安装目录 `.drogon-plugin/`、安装戳 `.drogon-plugin-install.json`。
 - **老用户迁移**（下个版本发布后）：`pipx uninstall drogon-claude-plugin && pipx install drogon-skills`；npm 同理 `npm rm -g drogon-claude-plugin && npm i -g drogon-skills`。已安装的项目内产物不受影响。
+- **文案更新为多宿主口径**：插件清单描述（`.claude-plugin` / `.zcode-plugin` / marketplace.json）、双语 README 与 CLI docstring 从「Claude Code / ZCode 双宿主」更新为 16 宿主表述；修正 npm README 中「npm CLI 仅 Claude/ZCode bundle 安装」的 v0.3.0 陈旧说明（v0.6.0 起 npm CLI 与 PyPI CLI 同构多宿主，16 家宿主清单完全一致）。
 
 ## [0.6.0] - 2026-12-03
 

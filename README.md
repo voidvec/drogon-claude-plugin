@@ -11,7 +11,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2)](https://docs.anthropic.com/en/docs/claude-code/plugins)
 [![ZCode](https://img.shields.io/badge/ZCode-plugin-8A2BE2)](https://z.ai)
 
-A [Claude Code](https://docs.anthropic.com/en/docs/claude-code/plugins) / [ZCode](https://z.ai) plugin for application projects built on the [Drogon](https://github.com/drogonframework/drogon) C++ HTTP framework. It provides AI-assisted development rules and **22 code-generation skills** so the assistant produces correct, idiomatic asynchronous code and avoids the frequent traps around callbacks and the event loop.
+A multi-host coding-agent plugin (Claude Code, ZCode, Codex, Cursor, VS Code, Gemini CLI, Qoder, CodeBuddy, Trae & more — 16 hosts in total) for application projects built on the [Drogon](https://github.com/drogonframework/drogon) C++ HTTP framework. It provides AI-assisted development rules and **22 code-generation skills** so the assistant produces correct, idiomatic asynchronous code and avoids the frequent traps around callbacks and the event loop.
 
 ## Installation
 
@@ -39,10 +39,10 @@ Maintenance tiers: **Tier 1** (actively maintained) — Claude Code, ZCode, Code
 
 ### Option B: npm / PyPI (CLI installer)
 
-The npm and PyPI packages **bundle the exact same plugin assets** and expose a single `drogon-skills` command. Multi-host installation (`--host`, `scan`, instruction-file protection) is implemented in the **PyPI CLI (reference implementation)**; the npm CLI installs the Claude/ZCode bundle (`.drogon-plugin/`).
+The npm and PyPI packages **bundle the exact same plugin assets** and expose a single `drogon-skills` command covering the **same 16 hosts**. Multi-host installation (`--host`, `scan`, instruction-file protection) works in both CLIs; the **PyPI CLI is the reference implementation**.
 
 ```bash
-# npm — bundle install for Claude Code / ZCode
+# npm — CLI installer (same hosts as PyPI)
 npx drogon-skills install
 
 # PyPI — multi-host installer (reference implementation)
@@ -172,7 +172,7 @@ AI: [consulting CLAUDE.md async discipline] This handler's early-return path nev
 
 ## Requirements
 
-- Claude Code or ZCode
+- Any supported host (Claude Code, ZCode, Codex, Cursor, VS Code, Gemini CLI, …) — see the installation table above
 - A project that **depends on the drogon framework** (drogon installed as a library)
 - Rules injection (SessionStart): works out of the box — needs a bash (Git Bash on Windows is what both hosts already require)
 - Violation scanning (PostToolUse): optional, needs a Python 3 interpreter somewhere on the machine

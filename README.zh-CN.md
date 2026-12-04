@@ -11,7 +11,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2)](https://docs.anthropic.com/en/docs/claude-code/plugins)
 [![ZCode](https://img.shields.io/badge/ZCode-plugin-8A2BE2)](https://z.ai)
 
-面向基于 [Drogon](https://github.com/drogonframework/drogon) C++ HTTP 框架应用项目的 [Claude Code](https://docs.anthropic.com/en/docs/claude-code/plugins) / [ZCode](https://z.ai) 插件。提供 AI 辅助开发规则与 **22 个代码生成技能**，让 AI 产出正确、地道的异步代码，避开回调 / 事件循环的高频陷阱。
+面向基于 [Drogon](https://github.com/drogonframework/drogon) C++ HTTP 框架应用项目的**多宿主 coding agent 插件**（Claude Code、ZCode、Codex、Cursor、VS Code、Gemini CLI、Qoder、CodeBuddy、Trae 等，共 16 家宿主）。提供 AI 辅助开发规则与 **22 个代码生成技能**，让 AI 产出正确、地道的异步代码，避开回调 / 事件循环的高频陷阱。
 
 ## 安装
 
@@ -39,10 +39,10 @@
 
 ### 方式 B：通过 npm / PyPI（CLI 安装器）
 
-npm 与 PyPI 两包**内置同一份插件资产**。多宿主安装（`--host`、`scan`、指令文件保护）以 **PyPI CLI 为参考实现**；npm CLI 提供 Claude/ZCode bundle 安装（`.drogon-plugin/`）。
+npm 与 PyPI 两包**内置同一份插件资产**，暴露同一个 `drogon-skills` 命令，覆盖**同一批 16 家宿主**。多宿主安装（`--host`、`scan`、指令文件保护）两个 CLI 都支持；**PyPI CLI 为参考实现**。
 
 ```bash
-# npm — Claude Code / ZCode bundle 安装
+# npm — CLI 安装器（宿主范围与 PyPI 一致）
 npx drogon-skills install
 
 # PyPI — 多宿主安装器（参考实现）
@@ -169,7 +169,7 @@ AI: [依据 CLAUDE.md 异步纪律] 这个 handler 的提前返回路径没有�
 
 ## 环境要求
 
-- Claude Code 或 ZCode
+- 任意受支持宿主（Claude Code、ZCode、Codex、Cursor、VS Code、Gemini CLI 等）——见上方安装表
 - 一个**依赖 drogon 框架**的项目（drogon 作为库安装）
 - 规则注入（SessionStart）：开箱即用——需要 bash（Windows 即 Git Bash，两个宿主本就依赖它）
 - 违规扫描（PostToolUse）：可选，需要机器上有任意 Python 3 解释器

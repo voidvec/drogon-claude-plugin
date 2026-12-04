@@ -1,13 +1,13 @@
 # drogon-skills
 
-> **Drogon C++ 后端开发 coding agent 插件**（Claude Code 与 ZCode 双宿主）安装器 —— 一条命令把 22 个代码生成技能、2 个自动化检测钩子与顶层开发纪律装进你的项目。
+> **Drogon C++ 后端开发 coding agent 插件**（Claude Code、ZCode、Codex、Cursor、VS Code、Gemini CLI 等 16 家宿主）安装器 —— 一条命令把 22 个代码生成技能、检测钩子与顶层开发纪律装进你的项目。
 
 简体中文 | [English](README.md)
 
 [![npm version](https://img.shields.io/npm/v/drogon-skills.svg)](https://www.npmjs.com/package/drogon-skills)
 [![CI](https://github.com/voidvec/drogon-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/voidvec/drogon-skills/actions/workflows/ci.yml)
 
-该插件帮助 [Claude Code](https://docs.anthropic.com/en/docs/claude-code/plugins) 与 [ZCode](https://z.ai) 为 [Drogon](https://github.com/drogonframework/drogon) C++ HTTP 框架编写**正确的异步代码**，避开回调 / 事件循环等高频陷阱。Windows / Linux / macOS 全平台可用。
+该插件帮助各 coding agent（[Claude Code](https://docs.anthropic.com/en/docs/claude-code/plugins)、[ZCode](https://z.ai)、Codex、Cursor、VS Code、Gemini CLI 等）为 [Drogon](https://github.com/drogonframework/drogon) C++ HTTP 框架编写**正确的异步代码**，避开回调 / 事件循环等高频陷阱。Windows / Linux / macOS 全平台可用。
 
 ## 安装
 
@@ -32,7 +32,7 @@ drogon-skills verify
 drogon-skills uninstall
 ```
 
-> **v0.3.0 说明**：npm CLI 提供 Claude Code / ZCode bundle 安装。多宿主安装（`--host codex|cursor|copilot|gemini|qoder|codebuddy|trae|agents`）与 `scan` 由 **PyPI CLI**（`pipx install drogon-skills`，参考实现）提供；Codex marketplace / Gemini extensions 等宿主原生安装直接用本仓库即可，无需 CLI。
+> **v0.6.0 起多宿主对齐**：npm CLI 与 PyPI CLI（参考实现）同构——多宿主安装（`--host codex|cursor|copilot|gemini|qoder|codebuddy|trae|agents|…`）、`scan`、`hosts` 行为一致；Codex marketplace / Gemini extensions 等宿主原生安装直接用本仓库即可，无需 CLI。
 
 通过宿主官方机制启用插件（CLI 也会打印这些提示）：
 

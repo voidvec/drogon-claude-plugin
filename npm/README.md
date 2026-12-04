@@ -1,13 +1,13 @@
 # drogon-skills
 
-> CLI installer for the **Drogon C++ backend coding-agent plugin** (Claude Code & ZCode) — one command drops 22 code-generation skills, 2 automatic detection hooks, and top-level development discipline into your project.
+> CLI installer for the **Drogon C++ backend coding-agent plugin** (Claude Code, ZCode, Codex, Cursor, VS Code, Gemini CLI & 16 hosts in total) — one command drops 22 code-generation skills, detection hooks, and top-level development discipline into your project.
 
 **English** | [简体中文](README.zh-CN.md)
 
 [![npm version](https://img.shields.io/npm/v/drogon-skills.svg)](https://www.npmjs.com/package/drogon-skills)
 [![CI](https://github.com/voidvec/drogon-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/voidvec/drogon-skills/actions/workflows/ci.yml)
 
-The plugin helps [Claude Code](https://docs.anthropic.com/en/docs/claude-code/plugins) and [ZCode](https://z.ai) write **correct asynchronous
+The plugin helps coding agents ([Claude Code](https://docs.anthropic.com/en/docs/claude-code/plugins), [ZCode](https://z.ai), Codex, Cursor, VS Code, Gemini CLI & more) write **correct asynchronous
 code** for the [Drogon](https://github.com/drogonframework/drogon) C++ HTTP framework — avoiding classic callback /
 event-loop pitfalls. Works on Windows / Linux / macOS.
 
@@ -34,9 +34,9 @@ drogon-skills verify
 drogon-skills uninstall
 ```
 
-> **v0.3.0 note**: the npm CLI covers Claude Code / ZCode bundle installation. Multi-host installation
-> (`--host codex|cursor|copilot|gemini|qoder|codebuddy|trae|agents`) and `scan` are provided by the
-> **PyPI CLI** (`pipx install drogon-skills`) — the reference implementation. Host-native
+> **Multi-host since v0.6.0**: the npm CLI mirrors the PyPI CLI (the reference implementation) —
+> multi-host installation (`--host codex|cursor|copilot|gemini|qoder|codebuddy|trae|agents|…`),
+> `scan`, and `hosts` all work the same. Host-native
 > installs (Codex marketplace, Gemini extensions) work directly from this repository without any CLI.
 
 Enable the plugin through your host's official mechanism (the CLI prints these hints too):
