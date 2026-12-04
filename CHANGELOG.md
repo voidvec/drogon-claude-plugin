@@ -6,6 +6,8 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-04
+
 ### Changed — 项目改名 drogon-skills（仓库 + PyPI/npm 包名）
 
 - **GitHub 仓库改名**：`voidvec/drogon-claude-plugin` → `voidvec/drogon-skills`（旧 URL 由 GitHub 301 重定向）。
@@ -335,7 +337,8 @@ CI/发布修复版本。0.3.0 的 publish.yml 存在 YAML 解析错误,发布从
 - PostToolUse 钩子：编辑后自动扫描 drogon API 违规并告警
 - PyPI / npm 双发行包（CLI 安装器）、GitHub Actions（ci.yml / publish.yml）
 
-[Unreleased]: https://github.com/voidvec/drogon-skills/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/voidvec/drogon-skills/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/voidvec/drogon-skills/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/voidvec/drogon-skills/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/voidvec/drogon-skills/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/voidvec/drogon-skills/compare/v0.4.0...v0.5.0

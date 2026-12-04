@@ -1,6 +1,6 @@
 {
   "name": "drogon-skills",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Drogon C++ backend coding-agent plugin (Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilot, Cline, OpenCode, Kiro, Gemini CLI) - async rules, 22 skills & multi-host CLI",
   "type": "module",
   "bin": {

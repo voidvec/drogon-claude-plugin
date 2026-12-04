@@ -1,6 +1,6 @@
 # Drogon 后端开发规则
 
-> 本文件由 `drogon` 插件 v0.6.0 自动生成（源：`docs/RULES.source.md`；重新生成：`python scripts/gen-host-artifacts.py`），规则适用于所有受支持宿主（Claude Code、ZCode、Codex、Cursor、VS Code、Gemini CLI 等）。规则针对 drogon v1.9.13。
+> 本文件由 `drogon` 插件 v0.7.0 自动生成（源：`docs/RULES.source.md`；重新生成：`python scripts/gen-host-artifacts.py`），规则适用于所有受支持宿主（Claude Code、ZCode、Codex、Cursor、VS Code、Gemini CLI 等）。规则针对 drogon v1.9.13。
 >
 > **本文只列顶层纪律（跨所有任务的高频陷阱）+ Skill 路由表**。具体模板、API 速查、配置格式等详细知识已下沉到各 Skill 的 `references/code-guide.md`，按需加载——遇到对应任务时**主动调用对应 Skill**，不要凭记忆写代码。
 

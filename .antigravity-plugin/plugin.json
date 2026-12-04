@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "drogon",
   "displayName": "Drogon C++ Backend",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "logo": "assets/logo.svg",
   "description": "Drogon C++ backend rules, 22 code-generation skills, and API-violation hooks for correct async callback, coroutine, and event-loop code.",
   "suggestedPrompts": [

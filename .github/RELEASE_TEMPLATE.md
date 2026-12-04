@@ -2,14 +2,13 @@
 
 ## What's new
 
-本版本把插件从 Claude Code / ZCode / Codex 扩展到主流 coding agent 宿主，并把两个 CLI 收敛到同一套模块化架构。完整清单见仓库 `CHANGELOG.md` 的对应小节。
+本版本完成项目改名 **drogon-skills**（GitHub 仓库 + PyPI/npm 发行名 + CLI 命令），并把全部对外文案更新为多宿主口径。完整清单见仓库 `CHANGELOG.md` 的 0.7.0 小节。
 
-- **Antigravity（CLI & App）与 Cursor 原生插件**：新增 `.antigravity-plugin/`（含 `rules/AGENTS.md` 与 `hooks.json`）、`.cursor-plugin/`（marketplace + plugin + rules），可一键安装并在 CLI 与 App 间同步规则/钩子。
-- **6 个新工作区宿主**：Windsurf/Cascade、GitHub Copilot 原生 `.github/`、Cline、OpenCode、AWS Kiro，与既有 Qoder / CodeBuddy / Trae 通道并列；双语 README 宿主矩阵同步。
-- **npm CLI 模块化并补齐能力**：`lib/` 拆分与 PyPI 同构，`scan` / `hosts` 不再缺失，`--capabilities` 恢复 `cli` / `version` / `commands`；默认 `install` 与 PyPI 一致地落 8 家宿主并写 v3 安装戳。
-- **规则单一事实源**：`docs/RULES.source.md` 生成全部宿主规则与清单，生成产物由 5 个扩到 12 个，漂移由 `gen-host-artifacts.py --check` 拦住。
-- **官方 schema 校验**：`scripts/validate-plugins.py` 按 Antigravity / Cursor 官方规范校验清单，已接入 CI。
-- **发版前门禁修复**：Cursor 规则文件 CRLF 回退为 LF、npm `--capabilities` 字段恢复、多宿主化后的两条测试基线更新。
+- **发布物改名**：PyPI `drogon-claude-plugin` → `drogon-skills`，npm 包名与 bin 同步改名，CLI 命令统一为 `drogon-skills`。迁移：`pipx uninstall drogon-claude-plugin && pipx install drogon-skills`（npm 同理换包名重装）；已安装的项目内产物不受影响，`verify` 兼容旧清单。
+- **仓库改名**：`voidvec/drogon-claude-plugin` → `voidvec/drogon-skills`，旧 URL 由 GitHub 301 重定向。
+- **bundle 清单改名**：`.drogon-plugin/` 内 `.drogon-claude-plugin-v2.json` → `.drogon-plugin-manifest.json`，`verify` 对旧清单兼容读取（新名优先、旧名兜底），`upgrade` 后自动切换。
+- **多宿主文案**：插件清单描述、双语 README 与 CLI docstring 统一为 16 宿主表述；修正 npm README 中「npm CLI 仅 Claude/ZCode bundle」的陈旧说明（npm CLI 与 PyPI CLI 宿主清单已完全一致）。
+- **保持不变**：插件 id `drogon`（`claude plugin install drogon`）、marketplace 名、模块名 `drogon_plugin`、安装目录 `.drogon-plugin/`。
 
 ## Assets
 
