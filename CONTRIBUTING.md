@@ -2,6 +2,19 @@
 
 感谢你对 drogon-skills 的关注！
 
+## 环境要求
+
+- Python ≥ 3.9（CI 矩阵覆盖 3.9 / 3.11 / 3.13）
+- Node ≥ 18（`npm/` CLI 侧，见 `npm/package.json` 的 `engines`）
+- Windows 下需 Git Bash（钩子与脚本依赖）
+- 开发依赖：`pip install -r requirements-dev.txt`（运行时依赖为零）
+
+## 新人路径（认领第一个 issue）
+
+1. 在 issue 列表找 **`good first issue`** 标签的任务（多为「真机核实清单」项，见下节——自包含、文档齐全、真实有用）
+2. 技能类改动先读 **[docs/SKILL-AUTHORING.md](docs/SKILL-AUTHORING.md)**；钩子规则 / CLI 改动读下面的「开发约定」
+3. 按「本地验证（与 CI 等价）」跑完门禁再提交 PR（PR 模板有 checklist）
+
 ## 项目结构
 
 - `CLAUDE.md` — 插件注入的顶层规则（精简路由，不放置详细知识）。`AGENTS.md` / `GEMINI.md` 由生成器从它派生，**禁止手改**
@@ -67,6 +80,7 @@ python scripts/gen-host-artifacts.py --check    # 生成物与事实源一致
 python scripts/check-consistency.py             # 跨产物一致性门禁（技能清单/计数/版本/能力矩阵/双语 README）
 python scripts/sync-assets.py                   # 生成随包资产（PyPI 侧）
 python -m pytest tests/ -q                      # 全量测试套件
+python -m pytest tests/test_posttooluse.py -q   # 只跑单个文件；加 -k <名称> 过滤用例
 
 node scripts/sync-assets.mjs                    # 生成随包资产（npm 侧）
 node scripts/sync-assets.mjs --check            # npm 侧一致性

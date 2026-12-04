@@ -1,0 +1,60 @@
+name: Skill proposal
+description: Propose a new code-generation skill (or a substantive change to an existing one)
+title: "[Skill]: "
+labels: ["enhancement", "skill-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Skills are this plugin's core asset — thanks for proposing one.
+
+        **Before filling this in, read [`docs/SKILL-AUTHORING.md`](../blob/master/docs/SKILL-AUTHORING.md)** (field whitelist, trigger wording, `code-guide.md` structure contract, sync checklist).
+
+        House rules that reviewers will enforce:
+        - Skill names follow `drogon-gen-*` (generator skills) or `drogon-*` (others)
+        - **Every fact in `references/code-guide.md` must be verified against the drogon v1.9.13 source tree** — where docs and source disagree, the source wins and the difference is called out explicitly
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / trigger scenario
+      description: What task should make an assistant reach for this skill? Paste 1-3 realistic prompts that should trigger it.
+    validations:
+      required: true
+  - type: input
+    id: skill-name
+    attributes:
+      label: Proposed skill name
+      description: "`drogon-gen-*` for generator skills, `drogon-*` for others (see SKILL-AUTHORING.md)"
+      placeholder: drogon-gen-<topic>
+    validations:
+      required: true
+  - type: textarea
+    id: outline
+    attributes:
+      label: code-guide.md outline
+      description: Which APIs, templates, config formats and forbidden patterns will the reference guide cover? A bullet outline is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence from drogon v1.9.13 source
+      description: Files / symbols in the [drogon source tree](https://github.com/drogonframework/drogon) this knowledge is based on. Include links or paths; doc-only claims without source evidence will be asked to re-verify.
+    validations:
+      required: true
+  - type: checkboxes
+    id: hosts
+    attributes:
+      label: Target hosts
+      options:
+        - label: All hosts (via CLAUDE.md skill-routing table)
+        - label: Claude Code / ZCode (bundle)
+        - label: Codex / Cursor / VS Code / Gemini CLI
+        - label: Other workspace hosts (Qoder / CodeBuddy / Trae / …)
+  - type: checkboxes
+    id: willingness
+    attributes:
+      label: Willingness
+      options:
+        - label: I have read docs/SKILL-AUTHORING.md
+        - label: I am willing to help implement this (maintainers will help with review)
